@@ -6,10 +6,18 @@ public class UrlTests
 {
     private const int urlSize = 7;
 
-    [Fact]
-    public void Shorten_WhenCalledWithOriginalUrl_ShouldShortenTheUrl()
+    [Theory]
+    [InlineData("https://www.itau.com.br")]
+    [InlineData("http://www.itau.com.br")]
+    [InlineData("https://itau.com.br")]
+    [InlineData("http://itau.com.br")]
+    [InlineData("http://itau.com")]
+    [InlineData("https://itau.com")]
+    [InlineData("https://www.itau.com")]
+    [InlineData("http://www.itau.com")]
+    public void Shorten_WhenCalledWithValidUrl_ShouldShortenTheUrl(string validUrl)
     {
-        var url = new Url("https://www.itau.com.br");
+        var url = new Url(validUrl);
 
         url.Shorten();
 
