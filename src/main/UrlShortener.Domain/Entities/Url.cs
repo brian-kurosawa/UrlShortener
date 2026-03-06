@@ -1,11 +1,9 @@
-using System.ComponentModel;
-
 namespace Itau.UrlShortener.Domain.Entities;
 
 public class Url
 {
     public string? OriginalUrl { get; set; }
-    private string? _shortUrl;
+    public string? _shortUrl { get; private set; }
 
     private const string caracteresAlfanumericos = "abcdefghijklmnopqrstuvwxyzABCDEFGHIJKLMNOPQRSTUVWXYZ0123456789";
     private const int tamanhoUrl = 7;
@@ -13,11 +11,8 @@ public class Url
 
     public void EncurtarUrl()
     {
-        if (!string.IsNullOrEmpty(_shortUrl))
+        if (!CondicoesParaEncurtamentoSaoValidas())
             return;
-
-        if (string.IsNullOrEmpty(OriginalUrl))
-            throw new InvalidOperationException("Não pode encurtar URLs sem a presença de uma URL original válida");
 
         char[] valorBase62 = new char[tamanhoUrl];
         for (int i = 0; i < tamanhoUrl; i++)
@@ -26,5 +21,16 @@ public class Url
         }
 
         _shortUrl = valorBase62.ToString();
+    }
+
+    private bool CondicoesParaEncurtamentoSaoValidas()
+    {
+        if (!string.IsNullOrEmpty(_shortUrl))
+            return false;
+
+        if (string.IsNullOrEmpty(OriginalUrl))
+            throw new InvalidOperationException("Não pode encurtar URLs sem a presença de uma URL original válida");
+
+        return true;
     }
 }
