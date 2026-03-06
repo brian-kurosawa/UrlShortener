@@ -23,6 +23,7 @@ public class Url
     {
         if (IsInvalidUrl(originalUrl))
             throw new InvalidOperationException("Formato de URL inválido");
+        OriginalUrl = originalUrl;
     }
 
     private static bool IsInvalidUrl(string originalUrl)
@@ -46,6 +47,10 @@ public class Url
     {
         if (!string.IsNullOrEmpty(_shortUrl))
             return false;
+
+        if (string.IsNullOrEmpty(OriginalUrl))
+            throw new InvalidOperationException("Não pode encurtar URL vazia");
+
         return true;
     }
 }

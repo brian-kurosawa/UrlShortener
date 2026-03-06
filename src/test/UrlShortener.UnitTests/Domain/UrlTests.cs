@@ -17,14 +17,11 @@ public class UrlTests
     [InlineData("http://www.itau.com.br/contas/conta-corrente")]
     [InlineData("https://www.itau.com.br/contas")]
     [InlineData("http://www.itau.com.br/contas")]
-    public void Shorten_WhenCalledWithValidUrl_ShouldShortenTheUrl(string validUrl)
+    public void OriginalUrl_WhenSet_ShouldSetValueCorrectly(string validUrl)
     {
         var url = new Url(validUrl);
 
-        url.Shorten();
-
-        url._shortUrl.Should().NotBeNullOrEmpty();
-        url._shortUrl.Should().HaveLength(urlSize);
+        url.OriginalUrl.Should().Be(validUrl);
     }
 
     [Theory]
@@ -36,5 +33,16 @@ public class UrlTests
         var acao = () => new Url(invalidUrl);
 
         acao.Should().Throw<InvalidOperationException>();
+    }
+
+    [Fact]
+    public void Shorten_WhenCalledWithValidUrl_ShouldShortenTheUrl()
+    {
+        var url = new Url("https://www.itau.com.br");
+
+        url.Shorten();
+
+        url._shortUrl.Should().NotBeNullOrEmpty();
+        url._shortUrl.Should().HaveLength(urlSize);
     }
 }
