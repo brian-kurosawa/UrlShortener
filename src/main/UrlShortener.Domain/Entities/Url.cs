@@ -22,7 +22,7 @@ public class Url
     private void SetOriginalUrlValue(string originalUrl)
     {
         if (IsInvalidUrl(originalUrl))
-            throw new InvalidOperationException("FOrmato de URL inválido");
+            throw new InvalidOperationException("Formato de URL inválido");
     }
 
     private static bool IsInvalidUrl(string originalUrl)
