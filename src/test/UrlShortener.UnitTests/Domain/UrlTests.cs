@@ -1,5 +1,3 @@
-using Itau.UrlShortener.Domain.Entities;
-
 namespace Itau.UrlShortener.UnitTests.DOmain;
 
 public class UrlTests
