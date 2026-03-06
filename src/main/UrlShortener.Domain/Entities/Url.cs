@@ -20,7 +20,7 @@ public class Url
             base62[i] = alfanumericCharacters[_random.Next(alfanumericCharacters.Length)];
         }
 
-        _shortUrl = base62.ToString();
+        _shortUrl = new string(base62);
     }
 
     private bool CanBeShortened()
