@@ -9,7 +9,7 @@ public class Url
 
     private const string urlPattern = "https?://\\w+\\.\\w+(\\.\\w+)*(/\\w*)*";
 
-    private const string alfanumericCharacters = "abcdefghijklmnopqrstuvwxyzABCDEFGHIJKLMNOPQRSTUVWXYZ0123456789";
+    private const string alphanumericCharacters = "abcdefghijklmnopqrstuvwxyzABCDEFGHIJKLMNOPQRSTUVWXYZ0123456789";
     private const int urlSize = 7;
     private static readonly Random _random = new();
     private static readonly Regex _urlPatternRegex = new(urlPattern);
@@ -36,7 +36,7 @@ public class Url
         char[] base62 = new char[urlSize];
         for (int i = 0; i < urlSize; i++)
         {
-            base62[i] = alfanumericCharacters[_random.Next(alfanumericCharacters.Length)];
+            base62[i] = alphanumericCharacters[_random.Next(alphanumericCharacters.Length)];
         }
 
         _shortUrl = new string(base62);
