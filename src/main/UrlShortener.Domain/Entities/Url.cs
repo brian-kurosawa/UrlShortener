@@ -1,13 +1,32 @@
+using System.Text.RegularExpressions;
+
 namespace Itau.UrlShortener.Domain.Entities;
 
 public class Url
 {
-    public string? OriginalUrl { get; set; }
+    public string OriginalUrl { get; private set; }
     public string? _shortUrl { get; private set; }
+
+    private const string urlPattern = "https?://\\w+\\.\\w+(\\.\\w+)*(/\\w*)*";
 
     private const string alfanumericCharacters = "abcdefghijklmnopqrstuvwxyzABCDEFGHIJKLMNOPQRSTUVWXYZ0123456789";
     private const int urlSize = 7;
     private static readonly Random _random = new();
+    private static readonly Regex _urlPatternRegex = new(urlPattern);
+
+    public Url(string originalUrl)
+    {
+        SetOriginalUrlValue(originalUrl);
+    }
+
+    private void SetOriginalUrlValue(string originalUrl)
+    {
+        if (IsInvalidUrl(originalUrl))
+            throw new InvalidOperationException("FOrmato de URL inválido");
+    }
+
+    private static bool IsInvalidUrl(string originalUrl)
+        => _urlPatternRegex.Matches(originalUrl).Count == 0;
 
     public void Shorten()
     {
@@ -27,10 +46,6 @@ public class Url
     {
         if (!string.IsNullOrEmpty(_shortUrl))
             return false;
-
-        if (string.IsNullOrEmpty(OriginalUrl))
-            throw new InvalidOperationException("Não pode encurtar URLs sem a presença de uma URL original válida");
-
         return true;
     }
 }
