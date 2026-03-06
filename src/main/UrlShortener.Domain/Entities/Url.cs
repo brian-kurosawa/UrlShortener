@@ -5,25 +5,25 @@ public class Url
     public string? OriginalUrl { get; set; }
     public string? _shortUrl { get; private set; }
 
-    private const string caracteresAlfanumericos = "abcdefghijklmnopqrstuvwxyzABCDEFGHIJKLMNOPQRSTUVWXYZ0123456789";
-    private const int tamanhoUrl = 7;
+    private const string alfanumericCharacters = "abcdefghijklmnopqrstuvwxyzABCDEFGHIJKLMNOPQRSTUVWXYZ0123456789";
+    private const int urlSize = 7;
     private static readonly Random _random = new();
 
-    public void EncurtarUrl()
+    public void Shorten()
     {
-        if (!CondicoesParaEncurtamentoSaoValidas())
+        if (!CanBeShortened())
             return;
 
-        char[] valorBase62 = new char[tamanhoUrl];
-        for (int i = 0; i < tamanhoUrl; i++)
+        char[] base62 = new char[urlSize];
+        for (int i = 0; i < urlSize; i++)
         {
-            valorBase62[i] = caracteresAlfanumericos[_random.Next(caracteresAlfanumericos.Length)];
+            base62[i] = alfanumericCharacters[_random.Next(alfanumericCharacters.Length)];
         }
 
-        _shortUrl = valorBase62.ToString();
+        _shortUrl = base62.ToString();
     }
 
-    private bool CondicoesParaEncurtamentoSaoValidas()
+    private bool CanBeShortened()
     {
         if (!string.IsNullOrEmpty(_shortUrl))
             return false;
