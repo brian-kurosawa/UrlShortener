@@ -31,7 +31,7 @@ public class Url
 
     public void Shorten()
     {
-        if (!CanBeShortened())
+        if (!string.IsNullOrEmpty(_shortUrl))
             return;
 
         char[] base62 = new char[urlSize];
@@ -41,16 +41,5 @@ public class Url
         }
 
         _shortUrl = new string(base62);
-    }
-
-    private bool CanBeShortened()
-    {
-        if (!string.IsNullOrEmpty(_shortUrl))
-            return false;
-
-        if (string.IsNullOrEmpty(OriginalUrl))
-            throw new InvalidOperationException("Não pode encurtar URL vazia");
-
-        return true;
     }
 }
