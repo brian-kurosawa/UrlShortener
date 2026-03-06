@@ -15,6 +15,10 @@ public class UrlTests
     [InlineData("https://itau.com")]
     [InlineData("https://www.itau.com")]
     [InlineData("http://www.itau.com")]
+    [InlineData("https://www.itau.com.br/contas/conta-corrente")]
+    [InlineData("http://www.itau.com.br/contas/conta-corrente")]
+    [InlineData("https://www.itau.com.br/contas")]
+    [InlineData("http://www.itau.com.br/contas")]
     public void Shorten_WhenCalledWithValidUrl_ShouldShortenTheUrl(string validUrl)
     {
         var url = new Url(validUrl);
