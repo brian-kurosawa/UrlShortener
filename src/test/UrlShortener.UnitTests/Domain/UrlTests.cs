@@ -2,7 +2,7 @@ namespace Itau.UrlShortener.UnitTests.DOmain;
 
 public class UrlTests
 {
-    private const int urlSize = 7;
+    private const int ShortUrlIdSize = 7;
 
     [Theory]
     [InlineData("https://www.itau.com.br")]
@@ -36,13 +36,10 @@ public class UrlTests
     }
 
     [Fact]
-    public void Shorten_WhenCalledWithValidUrl_ShouldShortenTheUrl()
+    public void Url_ShouldGenerateValidId()
     {
         var url = new Url("https://www.itau.com.br");
 
-        url.Shorten();
-
-        url._shortUrl.Should().NotBeNullOrEmpty();
-        url._shortUrl.Should().HaveLength(urlSize);
+        url.Id.Should().HaveLength(ShortUrlIdSize);
     }
 }

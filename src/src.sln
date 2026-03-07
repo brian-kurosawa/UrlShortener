@@ -11,6 +11,8 @@ Project("{2150E333-8FDC-42A3-9474-1A3956D46DE8}") = "test", "test", "{0C88DD14-F
 EndProject
 Project("{FAE04EC0-301F-11D3-BF4B-00C04F79EFBC}") = "UrlShortener.UnitTests", "test\UrlShortener.UnitTests\UrlShortener.UnitTests.csproj", "{93F369F6-A698-44FE-A19E-0F601C65EB7B}"
 EndProject
+Project("{FAE04EC0-301F-11D3-BF4B-00C04F79EFBC}") = "UrlShortener.Infra", "main\UrlShortener.Infra\UrlShortener.Infra.csproj", "{0B43E837-FFD9-46FD-9526-DE50676BBAD7}"
+EndProject
 Global
 	GlobalSection(SolutionConfigurationPlatforms) = preSolution
 		Debug|Any CPU = Debug|Any CPU
@@ -45,6 +47,18 @@ Global
 		{93F369F6-A698-44FE-A19E-0F601C65EB7B}.Release|x64.Build.0 = Release|Any CPU
 		{93F369F6-A698-44FE-A19E-0F601C65EB7B}.Release|x86.ActiveCfg = Release|Any CPU
 		{93F369F6-A698-44FE-A19E-0F601C65EB7B}.Release|x86.Build.0 = Release|Any CPU
+		{0B43E837-FFD9-46FD-9526-DE50676BBAD7}.Debug|Any CPU.ActiveCfg = Debug|Any CPU
+		{0B43E837-FFD9-46FD-9526-DE50676BBAD7}.Debug|Any CPU.Build.0 = Debug|Any CPU
+		{0B43E837-FFD9-46FD-9526-DE50676BBAD7}.Debug|x64.ActiveCfg = Debug|Any CPU
+		{0B43E837-FFD9-46FD-9526-DE50676BBAD7}.Debug|x64.Build.0 = Debug|Any CPU
+		{0B43E837-FFD9-46FD-9526-DE50676BBAD7}.Debug|x86.ActiveCfg = Debug|Any CPU
+		{0B43E837-FFD9-46FD-9526-DE50676BBAD7}.Debug|x86.Build.0 = Debug|Any CPU
+		{0B43E837-FFD9-46FD-9526-DE50676BBAD7}.Release|Any CPU.ActiveCfg = Release|Any CPU
+		{0B43E837-FFD9-46FD-9526-DE50676BBAD7}.Release|Any CPU.Build.0 = Release|Any CPU
+		{0B43E837-FFD9-46FD-9526-DE50676BBAD7}.Release|x64.ActiveCfg = Release|Any CPU
+		{0B43E837-FFD9-46FD-9526-DE50676BBAD7}.Release|x64.Build.0 = Release|Any CPU
+		{0B43E837-FFD9-46FD-9526-DE50676BBAD7}.Release|x86.ActiveCfg = Release|Any CPU
+		{0B43E837-FFD9-46FD-9526-DE50676BBAD7}.Release|x86.Build.0 = Release|Any CPU
 	EndGlobalSection
 	GlobalSection(SolutionProperties) = preSolution
 		HideSolutionNode = FALSE
@@ -52,5 +66,6 @@ Global
 	GlobalSection(NestedProjects) = preSolution
 		{C720CA60-538D-4EFD-9D92-4FFB2E980BD4} = {89633D5A-4713-1FCD-A3A9-594FA7A6EA5D}
 		{93F369F6-A698-44FE-A19E-0F601C65EB7B} = {0C88DD14-F956-CE84-757C-A364CCF449FC}
+		{0B43E837-FFD9-46FD-9526-DE50676BBAD7} = {89633D5A-4713-1FCD-A3A9-594FA7A6EA5D}
 	EndGlobalSection
 EndGlobal

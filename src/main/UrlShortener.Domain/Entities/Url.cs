@@ -4,6 +4,7 @@ namespace Itau.UrlShortener.Domain.Entities;
 
 public class Url
 {
+    public string Id { get; private set; }
     public string OriginalUrl { get; private set; }
     public string? _shortUrl { get; private set; }
 
@@ -16,7 +17,19 @@ public class Url
 
     public Url(string originalUrl)
     {
+        GenerateId();
         SetOriginalUrlValue(originalUrl);
+    }
+
+    private void GenerateId()
+    {
+        char[] base62 = new char[urlSize];
+        for (int i = 0; i < urlSize; i++)
+        {
+            base62[i] = alphanumericCharacters[_random.Next(alphanumericCharacters.Length)];
+        }
+
+        Id = new string(base62);
     }
 
     private void SetOriginalUrlValue(string originalUrl)
@@ -28,18 +41,4 @@ public class Url
 
     private static bool IsInvalidUrl(string originalUrl)
         => _urlPatternRegex.Matches(originalUrl).Count == 0;
-
-    public void Shorten()
-    {
-        if (!string.IsNullOrEmpty(_shortUrl))
-            return;
-
-        char[] base62 = new char[urlSize];
-        for (int i = 0; i < urlSize; i++)
-        {
-            base62[i] = alphanumericCharacters[_random.Next(alphanumericCharacters.Length)];
-        }
-
-        _shortUrl = new string(base62);
-    }
 }
