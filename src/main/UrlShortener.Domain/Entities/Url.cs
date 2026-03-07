@@ -18,7 +18,7 @@ public class Url
     public Url(string id, string originalUrl)
     {
         SetId(id);
-        SetOriginalUrlValue(originalUrl);
+        SetOriginalUrl(originalUrl);
     }
 
     private void SetId(string id)
@@ -40,7 +40,7 @@ public class Url
         Id = new string(base62);
     }
 
-    private void SetOriginalUrlValue(string originalUrl)
+    private void SetOriginalUrl(string originalUrl)
     {
         if (IsInvalidUrl(originalUrl))
             throw new InvalidOperationException("Formato de URL inválido");
