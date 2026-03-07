@@ -1,0 +1,18 @@
+services:
+  db:
+    image: mysql:8.4.8
+    environment:
+      MYSQL_DATABASE: url_db
+      MYSQL_ROOT_PASSWORD: password123
+    ports:
+      - 3306:3306
+    volumes:
+      - db_data:/var/lib/mysql
+      - ./script.sql:/docker-entrypoint-initdb.d/script.sql
+    networks:
+      - db_network
+
+volumes:
+  db_data:
+networks:
+  db_network:
