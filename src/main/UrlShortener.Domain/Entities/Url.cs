@@ -9,11 +9,13 @@ public class Url
     public string? _shortUrl { get; private set; }
 
     private const string validUrlPattern = "^https?://\\w+\\.\\w+(\\.\\w+)*(/\\w*)*";
+    private const string validIdPattern = "^[a-zA-Z0-9]{7}$";
     private const string alphanumericCharacters = "abcdefghijklmnopqrstuvwxyzABCDEFGHIJKLMNOPQRSTUVWXYZ0123456789";
     private const int urlIdSize = 7;
 
     private static readonly Random _random = new();
     private static readonly Regex _urlPatternRegex = new(validUrlPattern);
+    private static readonly Regex _idPatternRegex = new(validIdPattern);
 
     public Url(string id, string originalUrl)
     {
@@ -43,7 +45,7 @@ public class Url
     }
 
     private static bool IsValidId(string id)
-        => id.Length == urlIdSize;
+        => _idPatternRegex.Matches(id).Count != 0;
 
     private void SetOriginalUrl(string originalUrl)
     {

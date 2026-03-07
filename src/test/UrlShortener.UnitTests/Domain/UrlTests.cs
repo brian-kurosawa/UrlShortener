@@ -49,6 +49,11 @@ public class UrlTests
     [InlineData("abc1234")]
     [InlineData("1234567")]
     [InlineData("abcdefg")]
+    [InlineData("ABCDEFG")]
+    [InlineData("abcDEFG")]
+    [InlineData("ABC1234")]
+    [InlineData("123defg")]
+    [InlineData("123DEFG")]
     public void Url_WhenPassedAValidId_ShouldSetTheValue(string id)
     {
         var url = new Url(id, mainValidUrl);
