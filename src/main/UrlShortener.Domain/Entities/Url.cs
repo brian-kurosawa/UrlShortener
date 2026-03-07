@@ -8,12 +8,12 @@ public class Url
     public string OriginalUrl { get; private set; }
     public string? _shortUrl { get; private set; }
 
-    private const string urlPattern = "https?://\\w+\\.\\w+(\\.\\w+)*(/\\w*)*";
+    private const string validUrlPattern = "https?://\\w+\\.\\w+(\\.\\w+)*(/\\w*)*";
     private const string alphanumericCharacters = "abcdefghijklmnopqrstuvwxyzABCDEFGHIJKLMNOPQRSTUVWXYZ0123456789";
     private const int urlIdSize = 7;
 
     private static readonly Random _random = new();
-    private static readonly Regex _urlPatternRegex = new(urlPattern);
+    private static readonly Regex _urlPatternRegex = new(validUrlPattern);
 
     public Url(string id, string originalUrl)
     {
