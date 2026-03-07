@@ -49,11 +49,11 @@ public class Url
 
     private void SetOriginalUrl(string originalUrl)
     {
-        if (IsInvalidUrl(originalUrl))
+        if (!IsValidUrl(originalUrl))
             throw new InvalidOperationException("Formato de URL inválido");
         OriginalUrl = originalUrl;
     }
 
-    private static bool IsInvalidUrl(string originalUrl)
-        => _urlPatternRegex.Matches(originalUrl).Count == 0;
+    private static bool IsValidUrl(string originalUrl)
+        => _urlPatternRegex.Matches(originalUrl).Count != 0;
 }
