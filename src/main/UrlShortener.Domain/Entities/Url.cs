@@ -25,6 +25,8 @@ public class Url
     {
         if (string.IsNullOrEmpty(id))
             Id = GenerateId();
+        else if (!IsValidId(id))
+            throw new InvalidOperationException($"ID deve ter exatamente {urlIdSize} caracteres.");
         else
             Id = id;
     }
@@ -39,6 +41,9 @@ public class Url
 
         return new string(base62);
     }
+
+    private static bool IsValidId(string id)
+        => id.Length == urlIdSize;
 
     private void SetOriginalUrl(string originalUrl)
     {
