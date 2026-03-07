@@ -17,11 +17,16 @@ public class Url
 
     public Url(string id, string originalUrl)
     {
+        SetId(id);
+        SetOriginalUrlValue(originalUrl);
+    }
+
+    private void SetId(string id)
+    {
         if (string.IsNullOrEmpty(id))
             GenerateId();
         else
             Id = id;
-        SetOriginalUrlValue(originalUrl);
     }
 
     private void GenerateId()
