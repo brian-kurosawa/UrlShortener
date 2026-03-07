@@ -60,4 +60,16 @@ public class UrlTests
 
         url.Id.Should().Be(id);
     }
+
+    [Theory]
+    [InlineData("123456")]
+    [InlineData("12345678")]
+    [InlineData("abcdáef")]
+    [InlineData("zxjÃope")]
+    public void Url_WhenPassedAnInvalidId_ShouldThrowException(string invalidId)
+    {
+        var acao = () => new Url(invalidId, mainValidUrl);
+
+        acao.Should().Throw<Exception>();
+    }
 }

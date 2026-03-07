@@ -28,7 +28,7 @@ public class Url
         if (string.IsNullOrEmpty(id))
             Id = GenerateId();
         else if (!IsValidId(id))
-            throw new InvalidOperationException($"ID deve ter exatamente {urlIdSize} caracteres.");
+            throw new InvalidOperationException("Formato de ID inválido.");
         else
             Id = id;
     }
