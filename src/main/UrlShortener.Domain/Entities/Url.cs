@@ -24,12 +24,12 @@ public class Url
     private void SetId(string id)
     {
         if (string.IsNullOrEmpty(id))
-            GenerateId();
+            Id = GenerateId();
         else
             Id = id;
     }
 
-    private void GenerateId()
+    private string GenerateId()
     {
         char[] base62 = new char[urlSize];
         for (int i = 0; i < urlSize; i++)
@@ -37,7 +37,7 @@ public class Url
             base62[i] = alphanumericCharacters[_random.Next(alphanumericCharacters.Length)];
         }
 
-        Id = new string(base62);
+        return new string(base62);
     }
 
     private void SetOriginalUrl(string originalUrl)
