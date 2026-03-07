@@ -20,7 +20,7 @@ public class UrlTests
     [InlineData("http://www.itau.com.br/contas")]
     public void OriginalUrl_WhenSet_ShouldSetValueCorrectly(string validUrl)
     {
-        var url = new Url(validUrl);
+        var url = new Url("", validUrl);
 
         url.OriginalUrl.Should().Be(validUrl);
     }
@@ -31,7 +31,7 @@ public class UrlTests
     [InlineData("")]
     public void OriginalUrl_WhenSettingInvalidValue_ShouldThrowAnException(string invalidUrl)
     {
-        var acao = () => new Url(invalidUrl);
+        var acao = () => new Url("", invalidUrl);
 
         acao.Should().Throw<InvalidOperationException>();
     }
@@ -39,7 +39,7 @@ public class UrlTests
     [Fact]
     public void Url_ShouldGenerateValidId()
     {
-        var url = new Url(mainValidUrl);
+        var url = new Url("", mainValidUrl);
 
         url.Id.Should().HaveLength(ShortUrlIdSize);
     }

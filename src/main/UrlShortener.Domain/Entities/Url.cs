@@ -15,9 +15,12 @@ public class Url
     private static readonly Random _random = new();
     private static readonly Regex _urlPatternRegex = new(urlPattern);
 
-    public Url(string originalUrl)
+    public Url(string id, string originalUrl)
     {
-        GenerateId();
+        if (string.IsNullOrEmpty(id))
+            GenerateId();
+        else
+            Id = id;
         SetOriginalUrlValue(originalUrl);
     }
 
