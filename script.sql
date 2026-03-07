@@ -5,4 +5,5 @@ create table Url (
     ,OriginalUrl varchar(200)
     ,CreatedAt datetime
     ,ExpiresAt datetime
+    ,Clicks int
 )
