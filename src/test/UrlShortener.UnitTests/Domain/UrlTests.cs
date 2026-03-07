@@ -3,9 +3,10 @@ namespace Itau.UrlShortener.UnitTests.DOmain;
 public class UrlTests
 {
     private const int ShortUrlIdSize = 7;
+    private const string mainValidUrl = "https://www.itau.com.br";
 
     [Theory]
-    [InlineData("https://www.itau.com.br")]
+    [InlineData(mainValidUrl)]
     [InlineData("http://www.itau.com.br")]
     [InlineData("https://itau.com.br")]
     [InlineData("http://itau.com.br")]
@@ -38,7 +39,7 @@ public class UrlTests
     [Fact]
     public void Url_ShouldGenerateValidId()
     {
-        var url = new Url("https://www.itau.com.br");
+        var url = new Url(mainValidUrl);
 
         url.Id.Should().HaveLength(ShortUrlIdSize);
     }
