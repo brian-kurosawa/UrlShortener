@@ -37,10 +37,21 @@ public class UrlTests
     }
 
     [Fact]
-    public void Url_ShouldGenerateValidId()
+    public void Url_WhenNotPassedAnId_ShouldGenerateValidId()
     {
         var url = new Url("", mainValidUrl);
 
         url.Id.Should().HaveLength(ShortUrlIdSize);
+    }
+
+    [Theory]
+    [InlineData("abc1234")]
+    [InlineData("1234567")]
+    [InlineData("abcdefg")]
+    public void Url_WhenPassedAValidId_ShouldSetTheValue(string id)
+    {
+        var url = new Url(id, mainValidUrl);
+
+        url.Id.Should().Be(id);
     }
 }
