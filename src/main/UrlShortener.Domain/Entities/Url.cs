@@ -8,7 +8,7 @@ public class Url
     public string OriginalUrl { get; private set; }
     public string? _shortUrl { get; private set; }
 
-    private const string validUrlPattern = "https?://\\w+\\.\\w+(\\.\\w+)*(/\\w*)*";
+    private const string validUrlPattern = "^https?://\\w+\\.\\w+(\\.\\w+)*(/\\w*)*";
     private const string alphanumericCharacters = "abcdefghijklmnopqrstuvwxyzABCDEFGHIJKLMNOPQRSTUVWXYZ0123456789";
     private const int urlIdSize = 7;
 

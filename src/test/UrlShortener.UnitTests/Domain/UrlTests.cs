@@ -28,6 +28,7 @@ public class UrlTests
     [Theory]
     [InlineData("www.itau.com.br")]
     [InlineData("itau.com.br")]
+    [InlineData("aaahttps://www.itau.com.br/contas/conta-corrente")]
     [InlineData("")]
     public void OriginalUrl_WhenSettingInvalidValue_ShouldThrowAnException(string invalidUrl)
     {
