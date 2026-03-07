@@ -4,6 +4,6 @@ namespace Itau.UrlShortener.Domain.Interfaces;
 
 public interface IUrlRepository
 {
-    Task<Url> GetUrlAsync(string id);
+    Task<Url> GetUrlByIdAsync(string id);
     Task SaveUrlAsync(Url url);
 }

@@ -8,12 +8,17 @@ public class UrlRepository(
 )
 : IUrlRepository
 {
-    public async Task<Url> GetUrlAsync(string id)
+    public async Task<Url> GetUrlByIdAsync(string id)
     {
         var entity = await context.Set<UrlDbEntityDto>()
             .SingleOrDefaultAsync(u => u.Id == id);
 
+        if (entity is null)
+            throw new KeyNotFoundException($"O ID {id} não existe no banco de dados.");
+
         var domain = CreateDomain(entity);
+
+        return domain;
     }
 
     private Url CreateDomain(UrlDbEntityDto entity)
