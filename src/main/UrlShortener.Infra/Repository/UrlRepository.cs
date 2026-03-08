@@ -10,7 +10,7 @@ public class UrlRepository(
 {
     public async Task<Url> GetUrlByIdAsync(string id)
     {
-        var entity = await context.Set<UrlDbEntityDto>()
+        var entity = await context.Set<UrlDatabaseEntity>()
             .SingleOrDefaultAsync(u => u.Id == id);
 
         if (entity is null)
@@ -21,18 +21,18 @@ public class UrlRepository(
         return domain;
     }
 
-    private Url CreateDomain(UrlDbEntityDto entity)
+    private Url CreateDomain(UrlDatabaseEntity entity)
         => new Url(entity.Id, entity.OriginalUrl, entity.CreatedAt);
 
     public async Task SaveUrlAsync(Url url)
     {
         var entity = CreateEntity(url);
-        context.Set<UrlDbEntityDto>().Add(entity);
+        context.Set<UrlDatabaseEntity>().Add(entity);
         await context.SaveChangesAsync();
     }
 
-    private static UrlDbEntityDto CreateEntity(Url url)
-        => new UrlDbEntityDto
+    private static UrlDatabaseEntity CreateEntity(Url url)
+        => new UrlDatabaseEntity
         {
             Id = url.Id,
             OriginalUrl = url.OriginalUrl,

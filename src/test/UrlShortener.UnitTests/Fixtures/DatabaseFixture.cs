@@ -1,7 +1,7 @@
 using DotNet.Testcontainers.Builders;
 using DotNet.Testcontainers.Containers;
 using Itau.UrlShortener.Infra.Context;
-using Itau.UrlShortener.Infra.Dtos;
+using Itau.UrlShortener.Infra.Entities;
 using Microsoft.EntityFrameworkCore;
 using Testcontainers.MySql;
 
@@ -41,14 +41,14 @@ public class DatabaseFixture : IAsyncLifetime
 
     private void CreateDefaultMockData()
     {
-        var url1 = new UrlDbEntityDto
+        var url1 = new UrlDatabaseEntity
         {
             Id = "abcdefg",
             OriginalUrl = validUrlMock,
             CreatedAt = DateTime.Now
         };
 
-        Context!.Set<UrlDbEntityDto>().Add(url1);
+        Context!.Set<UrlDatabaseEntity>().Add(url1);
         Context!.SaveChanges();
     }
 

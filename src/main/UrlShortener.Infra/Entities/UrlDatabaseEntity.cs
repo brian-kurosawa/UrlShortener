@@ -1,6 +1,6 @@
-namespace Itau.UrlShortener.Infra.Dtos;
+namespace Itau.UrlShortener.Infra.Entities;
 
-public class UrlDbEntityDto
+public class UrlDatabaseEntity
 {
     public required string Id { get; set; }
     public required string OriginalUrl { get; set; }

@@ -1,4 +1,4 @@
-using Itau.UrlShortener.Infra.Dtos;
+using Itau.UrlShortener.Infra.Entities;
 using Itau.UrlShortener.Infra.Repository;
 using Itau.UrlShortener.UnitTests.Fixturs;
 
@@ -44,14 +44,14 @@ public class UrlRepositoryTests : IClassFixture<DatabaseFixture>
 
         await _repository.SaveUrlAsync(url);
 
-        _fixture.Context!.Set<UrlDbEntityDto>()
+        _fixture.Context!.Set<UrlDatabaseEntity>()
             .Where(u => u.Id == id)
             .Count()
             .Should().NotBe(0);
     }
 
-    private static UrlDbEntityDto CreateEntityData(string id)
-        => new UrlDbEntityDto
+    private static UrlDatabaseEntity CreateEntityData(string id)
+        => new UrlDatabaseEntity
         {
             Id = id,
             OriginalUrl = urlMock,

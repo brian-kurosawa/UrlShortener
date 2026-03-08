@@ -5,7 +5,7 @@ namespace Itau.UrlShortener.Infra.Context;
 [ExcludeFromCodeCoverage]
 public class UrlShortenerDbContext : DbContext
 {
-    private DbSet<UrlDbEntityDto> _urls;
+    private DbSet<UrlDatabaseEntity> _urls;
 
     public UrlShortenerDbContext(DbContextOptions<UrlShortenerDbContext> options) : base(options)
     {
@@ -13,7 +13,7 @@ public class UrlShortenerDbContext : DbContext
 
     protected override void OnModelCreating(ModelBuilder modelBuilder)
     {
-        modelBuilder.Entity<UrlDbEntityDto>(e =>
+        modelBuilder.Entity<UrlDatabaseEntity>(e =>
         {
             e.ToTable("Url");
             e.HasKey(k => k.Id);
