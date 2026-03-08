@@ -34,7 +34,8 @@ public class UrlTests
     {
         var acao = () => new Url("", invalidUrl, null);
 
-        acao.Should().Throw<InvalidOperationException>();
+        acao.Should().Throw<InvalidOperationException>()
+            .WithMessage("Formato de URL inválido");
     }
 
     [Fact]
@@ -70,7 +71,8 @@ public class UrlTests
     {
         var acao = () => new Url(invalidId, mainValidUrl, null);
 
-        acao.Should().Throw<Exception>();
+        acao.Should().Throw<InvalidOperationException>()
+            .WithMessage("Formato de ID inválido.");
     }
 
     [Fact]
