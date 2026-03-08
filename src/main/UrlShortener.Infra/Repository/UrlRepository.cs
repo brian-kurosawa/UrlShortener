@@ -27,7 +27,7 @@ public class UrlRepository(
     public async Task SaveUrlAsync(Url url)
     {
         var entity = CreateEntity(url);
-        context.Urls.Add(entity);
+        context.Set<UrlDbEntityDto>().Add(entity);
         await context.SaveChangesAsync();
     }
 
