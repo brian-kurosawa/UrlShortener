@@ -1,0 +1,59 @@
+using DotNet.Testcontainers.Builders;
+using DotNet.Testcontainers.Containers;
+using Itau.UrlShortener.Infra.Context;
+using Itau.UrlShortener.Infra.Dtos;
+using Microsoft.EntityFrameworkCore;
+using Testcontainers.MySql;
+
+namespace Itau.UrlShortener.UnitTests.Fixturs;
+
+public class DatabaseFixture : IAsyncLifetime
+{
+    private const string defaultPassword = "password123";
+    private const string defaultDatabase = "url_db";
+    private const string validUrlMock = "https://www.itau.com.br";
+
+    private readonly MySqlContainer _container = new MySqlBuilder("mysql:8.4.8")
+        .WithPortBinding(3306)
+        .WithPassword(defaultPassword)
+        .WithDatabase(defaultDatabase)
+        .Build();
+
+    public UrlShortenerDbContext? Context { get; private set; }
+
+    public async Task InitializeAsync()
+    {
+        await _container.StartAsync();
+        BuildContext();
+        CreateDefaultMockData();
+    }
+
+    private void BuildContext()
+    {
+        var serverVersion = new MySqlServerVersion(new Version(8, 4, 8));
+        var contextOptions = new DbContextOptionsBuilder<UrlShortenerDbContext>()
+            .UseMySql($"Server=localhost;Database={defaultDatabase};Uid=root;Pwd={defaultPassword};", serverVersion)
+            .Options;
+
+        Context = new(contextOptions);
+        Context.Database.EnsureCreated();
+    }
+
+    private void CreateDefaultMockData()
+    {
+        var url1 = new UrlDbEntityDto
+        {
+            Id = "abcdefg",
+            OriginalUrl = validUrlMock,
+            CreatedAt = DateTime.Now
+        };
+
+        Context!.Set<UrlDbEntityDto>().Add(url1);
+        Context!.SaveChanges();
+    }
+
+    public async Task DisposeAsync()
+    {
+        await _container.StopAsync();
+    }
+}
