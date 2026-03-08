@@ -20,7 +20,7 @@ public class UrlTests
     [InlineData("http://www.itau.com.br/contas")]
     public void OriginalUrl_WhenSet_ShouldSetValueCorrectly(string validUrl)
     {
-        var url = new Url("", validUrl);
+        var url = new Url("", validUrl, null);
 
         url.OriginalUrl.Should().Be(validUrl);
     }
@@ -32,7 +32,7 @@ public class UrlTests
     [InlineData("")]
     public void OriginalUrl_WhenSettingInvalidValue_ShouldThrowAnException(string invalidUrl)
     {
-        var acao = () => new Url("", invalidUrl);
+        var acao = () => new Url("", invalidUrl, null);
 
         acao.Should().Throw<InvalidOperationException>();
     }
@@ -40,7 +40,7 @@ public class UrlTests
     [Fact]
     public void Url_WhenNotPassedAnId_ShouldGenerateValidId()
     {
-        var url = new Url("", mainValidUrl);
+        var url = new Url("", mainValidUrl, null);
 
         url.Id.Should().HaveLength(ShortUrlIdSize);
     }
@@ -56,7 +56,7 @@ public class UrlTests
     [InlineData("123DEFG")]
     public void Url_WhenPassedAValidId_ShouldSetTheValue(string id)
     {
-        var url = new Url(id, mainValidUrl);
+        var url = new Url(id, mainValidUrl, null);
 
         url.Id.Should().Be(id);
     }
@@ -68,8 +68,18 @@ public class UrlTests
     [InlineData("zxjÃope")]
     public void Url_WhenPassedAnInvalidId_ShouldThrowException(string invalidId)
     {
-        var acao = () => new Url(invalidId, mainValidUrl);
+        var acao = () => new Url(invalidId, mainValidUrl, null);
 
         acao.Should().Throw<Exception>();
+    }
+
+    [Fact]
+    public void Url_SettingCreatedAt_ShouldReflectNewValue()
+    {
+        var date = DateTime.Now.AddDays(-90);
+
+        var url = new Url("abcdefg", mainValidUrl, date);
+
+        url.CreatedAt.Should().Be(date);
     }
 }

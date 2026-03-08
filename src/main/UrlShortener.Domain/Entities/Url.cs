@@ -6,7 +6,7 @@ public class Url
 {
     public string Id { get; private set; }
     public string OriginalUrl { get; private set; }
-    public string? _shortUrl { get; private set; }
+    public DateTime CreatedAt { get; private set; }
 
     private const string validUrlPattern = "^https?://\\w+\\.\\w+(\\.\\w+)*(/\\w*)*";
     private const string validIdPattern = "^[a-zA-Z0-9]{7}$";
@@ -17,10 +17,11 @@ public class Url
     private static readonly Regex _urlPatternRegex = new(validUrlPattern);
     private static readonly Regex _idPatternRegex = new(validIdPattern);
 
-    public Url(string id, string originalUrl)
+    public Url(string id, string originalUrl, DateTime? createdAt)
     {
         SetId(id);
         SetOriginalUrl(originalUrl);
+        CreatedAt = createdAt ?? DateTime.Now;
     }
 
     private void SetId(string id)

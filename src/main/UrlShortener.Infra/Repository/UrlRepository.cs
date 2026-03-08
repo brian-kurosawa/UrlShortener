@@ -22,7 +22,7 @@ public class UrlRepository(
     }
 
     private Url CreateDomain(UrlDbEntityDto entity)
-        => new Url(entity.Id, entity.OriginalUrl);
+        => new Url(entity.Id, entity.OriginalUrl, entity.CreatedAt);
 
     public async Task SaveUrlAsync(Url url)
     {
