@@ -1,4 +1,4 @@
-namespace Itau.UrlShortener.UnitTests.DOmain;
+namespace Itau.UrlShortener.UnitTests.Domain;
 
 public class UrlTests
 {
