@@ -26,6 +26,9 @@ public class Url
         CreatedAt = createdAt ?? DateTime.Now;
     }
 
+    public bool Expired()
+        => ExpiresAt > DateTime.Now;
+
     private void SetId(string id)
     {
         if (string.IsNullOrEmpty(id))

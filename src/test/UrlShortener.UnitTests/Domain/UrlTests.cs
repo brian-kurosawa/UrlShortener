@@ -84,4 +84,26 @@ public class UrlTests
 
         url.CreatedAt.Should().Be(date);
     }
+
+    [Fact]
+    public void Expired_WhenNotExpired_ShouldReturnTrue()
+    {
+        var url = new Url("abcdefg", mainValidUrl, null);
+        url.ExpiresAt = DateTime.Now.AddDays(90);
+
+        var result = url.Expired();
+
+        result.Should().BeTrue();
+    }
+
+    [Fact]
+    public void Expired_WhenExpired_ShouldReturnFalse()
+    {
+        var url = new Url("abcdefg", mainValidUrl, null);
+        url.ExpiresAt = DateTime.Now.AddDays(-30);
+
+        var result = url.Expired();
+
+        result.Should().BeFalse();
+    }
 }

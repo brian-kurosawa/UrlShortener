@@ -13,7 +13,7 @@ public class RedirectUrlUseCase(
         var url = await repository.GetUrlByIdAsync(id);
         if (url is null)
             throw new InvalidOperationException("ID não encontrado");
-        if (url.ExpiresAt < DateTime.Now)
+        if (!url.Expired())
             throw new InvalidOperationException("URL expirada");
         url.Clicks++;
         await repository.SaveUrlAsync(url);
