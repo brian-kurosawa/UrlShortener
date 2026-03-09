@@ -28,12 +28,13 @@ public class UrlRepositoryTests : IClassFixture<DatabaseFixture>
     }
 
     [Fact]
-    public async Task GetUrlByIdAsync_WenNotAvailable_ShouldThrowAnException()
+    public async Task GetUrlByIdAsync_WenNotAvailable_ShouldReturnNull()
     {
         string id = "abcdefgh002";
 
-        await _repository.Invoking(r => r.GetUrlByIdAsync(id))
-            .Should().ThrowAsync<KeyNotFoundException>();
+        var result = await _repository.GetUrlByIdAsync(id);
+
+        result.Should().BeNull();
     }
 
     [Fact]

@@ -3,16 +3,19 @@ using Itau.UrlShortener.Domain.Interfaces;
 
 namespace Itau.UrlShortener.Application.UseCases;
 
-public class ShortenUrlUseCase (
+public class ShortenUrlUseCase(
     IUrlRepository repository
-): IShortenUrlUseCase
+) : IShortenUrlUseCase
 {
     public async Task ShortenUrlAsync(string url)
     {
-        var shortenedUrl = new Url("", url, null);
-
-        await repository.GetUrlByIdAsync(shortenedUrl.Id);
-
+        Url? result;
+        Url shortenedUrl;
+        do
+        {
+            shortenedUrl = new Url("", url, null);
+            result = await repository.GetUrlByIdAsync(shortenedUrl.Id);
+        } while (result is not null);
         await repository.SaveUrlAsync(shortenedUrl);
     }
 }
