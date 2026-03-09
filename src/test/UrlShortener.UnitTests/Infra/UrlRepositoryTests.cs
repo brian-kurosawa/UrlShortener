@@ -20,11 +20,11 @@ public class UrlRepositoryTests : IClassFixture<DatabaseFixture>
     [Fact]
     public async Task GetUrlByIdAsync_ShouldReturnCorrectly()
     {
-        var entity = CreateEntityData("abcdefg");
-        var resultado = await _repository.GetUrlByIdAsync(entity.Id);
+        string id = "abcdefg";
+        var resultado = await _repository.GetUrlByIdAsync(id);
 
         resultado.Should().NotBeNull();
-        resultado.Id.Should().Be(entity.Id);
+        resultado.Id.Should().Be(id);
     }
 
     [Fact]
@@ -50,12 +50,4 @@ public class UrlRepositoryTests : IClassFixture<DatabaseFixture>
             .Count()
             .Should().NotBe(0);
     }
-
-    private static UrlDatabaseEntity CreateEntityData(string id)
-        => new UrlDatabaseEntity
-        {
-            Id = id,
-            OriginalUrl = urlMock,
-            CreatedAt = DateTime.Now
-        };
 }
