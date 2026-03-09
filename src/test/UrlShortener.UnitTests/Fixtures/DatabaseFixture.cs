@@ -1,5 +1,3 @@
-using DotNet.Testcontainers.Builders;
-using DotNet.Testcontainers.Containers;
 using Itau.UrlShortener.Infra.Context;
 using Itau.UrlShortener.Infra.Entities;
 using Microsoft.EntityFrameworkCore;

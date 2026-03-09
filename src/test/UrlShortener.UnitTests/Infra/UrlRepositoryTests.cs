@@ -1,6 +1,5 @@
 using Itau.UrlShortener.Infra.Entities;
 using Itau.UrlShortener.Infra.Repository;
-using Itau.UrlShortener.UnitTests.Fixtures;
 
 namespace Itau.UrlShortener.UnitTests.Infra;
 

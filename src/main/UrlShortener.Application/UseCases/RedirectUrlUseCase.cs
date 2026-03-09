@@ -1,4 +1,3 @@
-using System.Collections.Generic;
 using Itau.UrlShortener.Domain.Entities;
 using Itau.UrlShortener.Domain.Interfaces;
 

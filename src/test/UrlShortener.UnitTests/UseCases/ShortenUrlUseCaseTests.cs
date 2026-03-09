@@ -1,29 +1,35 @@
 using Itau.UrlShortener.Application.UseCases;
-using Itau.UrlShortener.Domain.Interfaces;
+using Itau.UrlShortener.Infra.Entities;
+using Itau.UrlShortener.Infra.Repository;
 
 namespace Itau.UrlShortener.UnitTests.UseCases;
 
+[Collection(nameof(DatabaseFixture))]
 public class ShortenUrlUseCaseTests
 {
-    private readonly Mock<IUrlRepository> _repositoryMock = new();
+    private readonly UrlRepository _repository;
     private readonly ShortenUrlUseCase _useCase;
+    private DatabaseFixture _fixture;
 
     private const string validUrl = "https://www.itau.com.br";
 
-    public ShortenUrlUseCaseTests()
+    public ShortenUrlUseCaseTests(DatabaseFixture fixture)
     {
-        _useCase = new(_repositoryMock.Object);
+        _fixture = fixture;
+        _repository = new(_fixture.Context);
+        _useCase = new(_repository);
     }
 
     [Fact]
     public async Task ShortenUrlAsync_ShouldRunCorrectly()
     {
+        int currentAmount = _fixture.Context.Set<UrlDatabaseEntity>()
+            .Count();
+
         await _useCase.ShortenUrlAsync(validUrl);
 
-        _repositoryMock.Verify(r => r.GetUrlByIdAsync(It.IsAny<string>()), Times.AtLeastOnce);
-        _repositoryMock.Verify(r => r.SaveUrlAsync(It.Is<Url>(u =>
-            u.Id != null && u.OriginalUrl == validUrl
-        )), Times.Once);
+        _fixture.Context.Set<UrlDatabaseEntity>()
+            .Count().Should().Be(currentAmount + 1);
     }
 
     [Fact]
