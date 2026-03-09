@@ -57,8 +57,18 @@ public class DatabaseFixture : IAsyncLifetime
             ExpiresAt = DateTime.Now.AddDays(90)
         };
 
+        var expiredUrl = new UrlDatabaseEntity
+        {
+            Id = "expired",
+            OriginalUrl = validUrlMock,
+            CreatedAt = DateTime.Now.AddMonths(-2),
+            ExpiresAt = DateTime.Now.AddDays(-5),
+            Clicks = 20
+        };
+
         Context!.Set<UrlDatabaseEntity>().Add(url1);
         Context!.Set<UrlDatabaseEntity>().Add(url2);
+        Context!.Set<UrlDatabaseEntity>().Add(expiredUrl);
         Context!.SaveChanges();
     }
 

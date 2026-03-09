@@ -40,4 +40,12 @@ public class RedirectUrlUseCaseTests
         await _useCase.Invoking(u => u.RedirectAsync("abcdefg001"))
             .Should().ThrowAsync<InvalidOperationException>();
     }
+
+    [Fact]
+    public async Task RedirectAsync_WhenQueryingExpiredUrl_ShouldThrowAnException()
+    {
+        await _useCase.Invoking(u => u.RedirectAsync("expired"))
+            .Should().ThrowAsync<InvalidOperationException>()
+            .WithMessage("URL expirada");
+    }
 }
