@@ -25,4 +25,11 @@ public class ShortenUrlUseCaseTests
             u.Id != null && u.OriginalUrl == validUrl
         )), Times.Once);
     }
+
+    [Fact]
+    public async Task ShortenUrlAsync_WithInvalidUrl_ShouldThrowException()
+    {
+        await _useCase.Invoking(u => u.ShortenUrlAsync("abc"))
+            .Should().ThrowAsync<InvalidOperationException>();
+    }
 }
