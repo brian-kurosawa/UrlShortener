@@ -22,7 +22,12 @@ public class UrlRepository(
     }
 
     private Url CreateDomain(UrlDatabaseEntity entity)
-        => new Url(entity.Id, entity.OriginalUrl, entity.CreatedAt);
+    {
+        var url = new Url(entity.Id, entity.OriginalUrl, entity.CreatedAt);
+        url.ExpiresAt = entity.ExpiresAt;
+        url.Clicks = entity.Clicks;
+        return url;
+    }
 
     public async Task SaveUrlAsync(Url url)
     {
@@ -36,5 +41,8 @@ public class UrlRepository(
         {
             Id = url.Id,
             OriginalUrl = url.OriginalUrl,
+            CreatedAt = url.CreatedAt,
+            ExpiresAt = url.ExpiresAt,
+            Clicks = url.Clicks
         };
 }
