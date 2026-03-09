@@ -1,10 +1,11 @@
 using Itau.UrlShortener.Infra.Entities;
 using Itau.UrlShortener.Infra.Repository;
-using Itau.UrlShortener.UnitTests.Fixturs;
+using Itau.UrlShortener.UnitTests.Fixtures;
 
 namespace Itau.UrlShortener.UnitTests.Infra;
 
-public class UrlRepositoryTests : IClassFixture<DatabaseFixture>
+[Collection(nameof(DatabaseFixture))]
+public class UrlRepositoryTests
 {
     private DatabaseFixture _fixture;
     private readonly UrlRepository _repository;
@@ -49,5 +50,29 @@ public class UrlRepositoryTests : IClassFixture<DatabaseFixture>
             .Where(u => u.Id == id)
             .Count()
             .Should().NotBe(0);
+    }
+
+    [Fact]
+    public async Task UpdateUrlAsync_WhenPassedInvalidId_ShouldThrowAnException()
+    {
+        var inexistentUrl = new Url("404nf42", urlMock, DateTime.Now);
+
+        await _repository.Invoking(r => r.UpdateUrlAsync(inexistentUrl))
+            .Should().ThrowAsync<InvalidOperationException>();
+    }
+
+    [Fact]
+    public async Task UpdateUrlAsync_ShouldUpdateUrl()
+    {
+        string id = "abcdefg";
+        var url = await _repository.GetUrlByIdAsync(id);
+        int actualClicks = url.Clicks;
+        url.Clicks++;
+
+        await _repository.UpdateUrlAsync(url);
+
+        var updatedUrl = _fixture.Context.Set<UrlDatabaseEntity>()
+            .SingleOrDefault(u => u.Id == id);
+        updatedUrl.Clicks.Should().Be(actualClicks + 1);
     }
 }

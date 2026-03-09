@@ -5,7 +5,7 @@ using Itau.UrlShortener.Infra.Entities;
 using Microsoft.EntityFrameworkCore;
 using Testcontainers.MySql;
 
-namespace Itau.UrlShortener.UnitTests.Fixturs;
+namespace Itau.UrlShortener.UnitTests.Fixtures;
 
 public class DatabaseFixture : IAsyncLifetime
 {
@@ -45,10 +45,22 @@ public class DatabaseFixture : IAsyncLifetime
         {
             Id = "abcdefg",
             OriginalUrl = validUrlMock,
-            CreatedAt = DateTime.Now
+            CreatedAt = DateTime.Now,
+            Clicks = 0,
+            ExpiresAt = DateTime.Now.AddDays(90)
+        };
+
+        var url2 = new UrlDatabaseEntity
+        {
+            Id = "1234567",
+            OriginalUrl = validUrlMock,
+            CreatedAt = DateTime.Now,
+            Clicks = 0,
+            ExpiresAt = DateTime.Now.AddDays(90)
         };
 
         Context!.Set<UrlDatabaseEntity>().Add(url1);
+        Context!.Set<UrlDatabaseEntity>().Add(url2);
         Context!.SaveChanges();
     }
 

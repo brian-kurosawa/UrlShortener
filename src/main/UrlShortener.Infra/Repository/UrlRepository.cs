@@ -11,6 +11,7 @@ public class UrlRepository(
     public async Task<Url?> GetUrlByIdAsync(string id)
     {
         var entity = await context.Set<UrlDatabaseEntity>()
+            .AsNoTracking()
             .SingleOrDefaultAsync(u => u.Id == id);
 
         if (entity is null)
@@ -33,6 +34,18 @@ public class UrlRepository(
     {
         var entity = CreateEntity(url);
         context.Set<UrlDatabaseEntity>().Add(entity);
+        await context.SaveChangesAsync();
+    }
+
+    public async Task UpdateUrlAsync(Url url)
+    {
+        var databaseEntity = context.Set<UrlDatabaseEntity>()
+            .SingleOrDefault(e => e.Id == url.Id);
+        if(databaseEntity is null)
+            throw new InvalidOperationException("Não é possível atualizar entidades não existentes");
+        var UpdatedEntity = CreateEntity(url);
+        context.Set<UrlDatabaseEntity>().Entry(databaseEntity)
+            .CurrentValues.SetValues(UpdatedEntity);
         await context.SaveChangesAsync();
     }
 

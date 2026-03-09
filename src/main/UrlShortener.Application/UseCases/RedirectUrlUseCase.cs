@@ -16,7 +16,7 @@ public class RedirectUrlUseCase(
         if (!url.Expired())
             throw new InvalidOperationException("URL expirada");
         url.Clicks++;
-        await repository.SaveUrlAsync(url);
+        await repository.UpdateUrlAsync(url);
         return url;
     }
 }

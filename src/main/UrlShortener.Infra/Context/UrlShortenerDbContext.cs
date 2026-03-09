@@ -5,7 +5,7 @@ namespace Itau.UrlShortener.Infra.Context;
 [ExcludeFromCodeCoverage]
 public class UrlShortenerDbContext : DbContext
 {
-    private DbSet<UrlDatabaseEntity> _urls;
+    public DbSet<UrlDatabaseEntity> _urls { get; set; }
 
     public UrlShortenerDbContext(DbContextOptions<UrlShortenerDbContext> options) : base(options)
     {

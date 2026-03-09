@@ -6,4 +6,5 @@ public interface IUrlRepository
 {
     Task<Url?> GetUrlByIdAsync(string id);
     Task SaveUrlAsync(Url url);
+    Task UpdateUrlAsync(Url url);
 }
