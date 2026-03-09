@@ -7,6 +7,8 @@ public class Url
     public string Id { get; private set; }
     public string OriginalUrl { get; private set; }
     public DateTime CreatedAt { get; private set; }
+    public DateTime? ExpiresAt { get; set; }
+    public int Clicks { get; set; }
 
     private const string validUrlPattern = "^https?://\\w+\\.\\w+(\\.\\w+)*(/\\w*)*";
     private const string validIdPattern = "^[a-zA-Z0-9]{7}$";
