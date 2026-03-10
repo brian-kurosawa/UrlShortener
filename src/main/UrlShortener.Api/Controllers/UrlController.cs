@@ -33,6 +33,7 @@ public class UrlController(
     }
 
     [HttpGet("{id}")]
+    [ProducesResponseType(StatusCodes.Status302Found)]
     public async Task<IActionResult> RedirectUrlAsync(string id)
     {
         try
