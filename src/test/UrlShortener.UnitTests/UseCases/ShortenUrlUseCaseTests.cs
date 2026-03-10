@@ -37,6 +37,6 @@ public class ShortenUrlUseCaseTests
     public async Task ShortenUrlAsync_WithInvalidUrl_ShouldThrowException()
     {
         await _useCase.Invoking(u => u.ShortenUrlAsync("abc"))
-            .Should().ThrowAsync<DomainValidationException>();
+            .Should().ThrowAsync<UrlValidationException>();
     }
 }
