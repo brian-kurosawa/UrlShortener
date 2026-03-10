@@ -1,4 +1,5 @@
 using Itau.UrlShortener.Application.Dtos;
+using Itau.UrlShortener.Application.Interfaces;
 using Itau.UrlShortener.Domain.Exceptions;
 using Itau.UrlShortener.Domain.Interfaces;
 using Microsoft.AspNetCore.Http.HttpResults;
@@ -8,7 +9,8 @@ namespace Itau.UrlShortener.Api.Controllers;
 
 [ApiController]
 public class UrlController(
-    IShortenUrlUseCase shortenUrl
+    IShortenUrlUseCase shortenUrl,
+    IRedirectUrlUseCase redirectUrl
 ) : ControllerBase
 {
     [HttpPost("/v1/urls")]
@@ -24,9 +26,28 @@ public class UrlController(
         {
             return BadRequest(ex.Message);
         }
-        catch(Exception ex)
+        catch (Exception ex)
         {
             return StatusCode(500, $"Ocorreu um erro na aplicação. {ex.Message}");
+        }
+    }
+
+    [HttpGet("{id}")]
+    public async Task<IActionResult> RedirectUrlAsync(string id)
+    {
+        try
+        {
+            var url = await redirectUrl.RedirectAsync(id);
+
+            return Redirect(url.OriginalUrl);
+        }
+        catch(UrlValidationException ex)
+        {
+            return BadRequest(ex.Message);
+        }
+        catch(Exception ex)
+        {
+            return StatusCode(500, $"Ocorreu um erro ao comunicar-se com o servidor: {ex.Message}");
         }
     }
 }
