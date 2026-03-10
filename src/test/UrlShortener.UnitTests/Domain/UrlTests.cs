@@ -18,6 +18,8 @@ public class UrlTests
     [InlineData("http://www.itau.com.br/contas/conta-corrente")]
     [InlineData("https://www.itau.com.br/contas")]
     [InlineData("http://www.itau.com.br/contas")]
+    [InlineData("https://www.itau.com.br/contas/conta-corrente?conta=12345")]
+    [InlineData("https://www.itau.com.br/contas/conta-corrente?conta=123&dac=0")]
     public void OriginalUrl_WhenSet_ShouldSetValueCorrectly(string validUrl)
     {
         var url = new Url("", validUrl, null);
