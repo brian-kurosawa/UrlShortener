@@ -24,7 +24,7 @@ public class UrlTests
     [InlineData("https://www.itau.com.br/contas/conta-corrente?conta=123&dac=0")]
     public void OriginalUrl_WhenSet_ShouldSetValueCorrectly(string validUrl)
     {
-        var url = new Url("", validUrl, null);
+        var url = new Url("", validUrl);
 
         url.OriginalUrl.Should().Be(validUrl);
     }
@@ -36,7 +36,7 @@ public class UrlTests
     [InlineData("")]
     public void OriginalUrl_WhenSettingInvalidValue_ShouldThrowAnException(string invalidUrl)
     {
-        var acao = () => new Url("", invalidUrl, null);
+        var acao = () => new Url("", invalidUrl);
 
         acao.Should().Throw<UrlValidationException>()
             .WithMessage("Formato de URL inválido");
@@ -45,7 +45,7 @@ public class UrlTests
     [Fact]
     public void Url_WhenNotPassedAnId_ShouldGenerateValidId()
     {
-        var url = new Url("", mainValidUrl, null);
+        var url = new Url("", mainValidUrl);
 
         url.Id.Should().HaveLength(ShortUrlIdSize);
     }
@@ -61,7 +61,7 @@ public class UrlTests
     [InlineData("123DEFG")]
     public void Url_WhenPassedAValidId_ShouldSetTheValue(string id)
     {
-        var url = new Url(id, mainValidUrl, null);
+        var url = new Url(id, mainValidUrl);
 
         url.Id.Should().Be(id);
     }
@@ -73,7 +73,7 @@ public class UrlTests
     [InlineData("zxjÃope")]
     public void Url_WhenPassedAnInvalidId_ShouldThrowException(string invalidId)
     {
-        var acao = () => new Url(invalidId, mainValidUrl, null);
+        var acao = () => new Url(invalidId, mainValidUrl);
 
         acao.Should().Throw<UrlValidationException>()
             .WithMessage("Formato de ID inválido.");
@@ -92,7 +92,7 @@ public class UrlTests
     [Fact]
     public void Expired_WhenNotExpired_ShouldReturnTrue()
     {
-        var url = new Url("abcdefg", mainValidUrl, null);
+        var url = new Url("abcdefg", mainValidUrl);
         url.ExpiresAt = DateTime.Now.AddDays(90);
 
         var result = url.Expired();
@@ -103,7 +103,7 @@ public class UrlTests
     [Fact]
     public void Expired_WhenExpired_ShouldReturnFalse()
     {
-        var url = new Url("abcdefg", mainValidUrl, null);
+        var url = new Url("abcdefg", mainValidUrl);
         url.ExpiresAt = DateTime.Now.AddDays(-30);
 
         var result = url.Expired();
