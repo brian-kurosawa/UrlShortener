@@ -1,5 +1,7 @@
 using Itau.UrlShortener.Infra.Entities;
 using Itau.UrlShortener.Infra.Repository;
+using Microsoft.Extensions.Logging;
+using Moq;
 
 namespace Itau.UrlShortener.UnitTests.Infra;
 
@@ -7,6 +9,7 @@ namespace Itau.UrlShortener.UnitTests.Infra;
 public class UrlRepositoryTests
 {
     private DatabaseFixture _fixture;
+    private Mock<ILogger<UrlRepository>> _loggerMock = new();
     private readonly UrlRepository _repository;
 
     private const string urlMock = "https://www.itau.com.br";
@@ -14,7 +17,7 @@ public class UrlRepositoryTests
     public UrlRepositoryTests(DatabaseFixture fixture)
     {
         _fixture = fixture;
-        _repository = new(_fixture.Context!);
+        _repository = new(_fixture.Context!, _loggerMock.Object);
     }
 
     [Fact]

@@ -1,10 +1,12 @@
 using Itau.UrlShortener.Domain.Interfaces;
 using Itau.UrlShortener.Infra.Context;
+using Microsoft.Extensions.Logging;
 
 namespace Itau.UrlShortener.Infra.Repository;
 
 public class UrlRepository(
-    UrlShortenerDbContext context
+    UrlShortenerDbContext context,
+    ILogger<UrlRepository> logger
 )
 : IUrlRepository
 {
@@ -15,7 +17,10 @@ public class UrlRepository(
             .SingleOrDefaultAsync(u => u.Id == id);
 
         if (entity is null)
+        {
+            logger.LogInformation($"Id {id} não encontrado no banco de dados.");
             return null;
+        }
 
         var domain = CreateDomain(entity);
 
@@ -33,8 +38,9 @@ public class UrlRepository(
     public async Task SaveUrlAsync(Url url)
     {
         var entity = CreateEntity(url);
-        context.Set<UrlDatabaseEntity>().Add(entity);
+        context.Set<UrlDatabaseEntity>().Add(entity);   
         await context.SaveChangesAsync();
+        logger.LogInformation("URL salva no banco de dados com sucesso");
     }
 
     public async Task UpdateUrlAsync(Url url)
