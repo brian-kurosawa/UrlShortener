@@ -1,3 +1,4 @@
+using Itau.UrlShortener.Application.Interfaces;
 using Itau.UrlShortener.Application.UseCases;
 using Itau.UrlShortener.Domain.Interfaces;
 using Itau.UrlShortener.Infra.Repository;

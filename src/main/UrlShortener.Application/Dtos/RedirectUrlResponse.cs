@@ -16,5 +16,5 @@ public record RedirectUrlResponse(
     DateTime CreatedAt,
 
     [property: JsonPropertyName("ExpirationDate")]
-    string ExpirationDate
+    DateTime? ExpirationDate
 );

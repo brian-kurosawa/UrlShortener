@@ -31,7 +31,6 @@ public class RedirectUrlUseCaseTests
 
         result.Id.Should().Be(id);
         result.OriginalUrl.Should().Be(entity?.OriginalUrl);
-        result.Clicks.Should().Be(actualClicks + 1);
     }
 
     [Fact]
