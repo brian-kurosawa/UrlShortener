@@ -100,6 +100,18 @@ public class UrlTests
         result.Should().BeTrue();
     }
 
+
+    [Fact]
+    public void Expired_WhenExpiresAtNull_ShouldReturnTrueShouldReturnTrue()
+    {
+        var url = new Url("abcdefg", mainValidUrl);
+        url.ExpiresAt = null;
+
+        var result = url.Expired();
+
+        result.Should().BeTrue();
+    }
+
     [Fact]
     public void Expired_WhenExpired_ShouldReturnFalse()
     {

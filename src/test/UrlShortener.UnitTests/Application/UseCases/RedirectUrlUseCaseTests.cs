@@ -27,14 +27,14 @@ public class RedirectUrlUseCaseTests
     public async Task RedirectAsync_WhenPassedValidId_ShouldReturnCorrectly()
     {
         string id = "1234567";
-        var entity = _databaseFixture.Context.Set<UrlDatabaseEntity>()
+        var entity = _databaseFixture!.Context!.Set<UrlDatabaseEntity>()
             .SingleOrDefault(e => e.Id == id);
-        int actualClicks = entity.Clicks;
+        int actualClicks = entity!.Clicks;
 
         var result = await _useCase.RedirectAsync(id);
 
-        result.Id.Should().Be(id);
-        result.OriginalUrl.Should().Be(entity?.OriginalUrl);
+        result.Should().Be(entity?.OriginalUrl);
+        entity!.Clicks.Should().Be(actualClicks + 1);
     }
 
     [Fact]

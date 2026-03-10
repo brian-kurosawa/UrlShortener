@@ -40,7 +40,7 @@ public class UrlController(
         {
             var url = await redirectUrl.RedirectAsync(id);
 
-            return Redirect(url.OriginalUrl);
+            return Redirect(url);
         }
         catch(UrlValidationException ex)
         {

@@ -7,7 +7,7 @@ public class RedirectUrlUseCase(
     IUrlRepository repository
 ) : IRedirectUrlUseCase
 {
-    public async Task<UrlResponse> RedirectAsync(string id)
+    public async Task<string> RedirectAsync(string id)
     {
         var url = await repository.GetUrlByIdAsync(id);
         if (url is null)
@@ -16,6 +16,6 @@ public class RedirectUrlUseCase(
             throw new UrlValidationException("URL expirada");
         url.Clicks++;
         await repository.UpdateUrlAsync(url);
-        return UrlResponseFactory.CreateResponse(url);
+        return url.OriginalUrl;
     }
 }
