@@ -2,7 +2,7 @@ using System.Text.Json.Serialization;
 
 namespace Itau.UrlShortener.Application.Dtos;
 
-public record RedirectUrlResponse(
+public record UrlResponse(
     [property: JsonPropertyName("id")]
     string Id,
 

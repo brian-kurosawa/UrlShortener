@@ -1,32 +1,21 @@
+using Itau.UrlShortener.Application.Factories;
+using Itau.UrlShortener.Domain.Exceptions;
+
 namespace Itau.UrlShortener.Application.UseCases;
 
 public class RedirectUrlUseCase(
     IUrlRepository repository
 ) : IRedirectUrlUseCase
 {
-    private const string basePath = "http://localhost";
-    public async Task<RedirectUrlResponse> RedirectAsync(string id)
+    public async Task<UrlResponse> RedirectAsync(string id)
     {
         var url = await repository.GetUrlByIdAsync(id);
         if (url is null)
-            throw new InvalidOperationException("ID não encontrado");
+            throw new UrlValidationException("ID não encontrado");
         if (!url.Expired())
-            throw new InvalidOperationException("URL expirada");
+            throw new UrlValidationException("URL expirada");
         url.Clicks++;
         await repository.UpdateUrlAsync(url);
-        var urlDto = CreateDto(url);
-        return urlDto;
+        return UrlResponseFactory.CreateResponse(url);
     }
-
-    private RedirectUrlResponse CreateDto(Url url)
-        => new RedirectUrlResponse(
-            url.Id,
-            CreateShortUrl(url),
-            url.OriginalUrl,
-            url.CreatedAt,
-            url.ExpiresAt
-        );
-
-    private static string CreateShortUrl(Url url)
-        => $"{basePath}/{url.Id}";
 }

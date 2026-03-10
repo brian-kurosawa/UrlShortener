@@ -2,5 +2,5 @@ namespace Itau.UrlShortener.Application.Interfaces;
 
 public interface IRedirectUrlUseCase
 {
-    Task<RedirectUrlResponse> RedirectAsync(string id);
+    Task<UrlResponse> RedirectAsync(string id);
 }

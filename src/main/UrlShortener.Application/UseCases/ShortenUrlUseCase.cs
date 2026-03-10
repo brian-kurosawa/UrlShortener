@@ -1,10 +1,13 @@
+using Itau.UrlShortener.Application.Factories;
+
 namespace Itau.UrlShortener.Application.UseCases;
 
 public class ShortenUrlUseCase(
     IUrlRepository repository
 ) : IShortenUrlUseCase
 {
-    public async Task ShortenUrlAsync(string url)
+    private const string basePath = "http://localhost";
+    public async Task<UrlResponse> ShortenUrlAsync(string url)
     {
         Url? result;
         Url shortenedUrl;
@@ -14,5 +17,7 @@ public class ShortenUrlUseCase(
             result = await repository.GetUrlByIdAsync(shortenedUrl.Id);
         } while (result is not null);
         await repository.SaveUrlAsync(shortenedUrl);
+
+        return UrlResponseFactory.CreateResponse(shortenedUrl);
     }
 }

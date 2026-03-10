@@ -3,7 +3,7 @@ using Itau.UrlShortener.Domain.Exceptions;
 using Itau.UrlShortener.Infra.Entities;
 using Itau.UrlShortener.Infra.Repository;
 
-namespace Itau.UrlShortener.UnitTests.UseCases;
+namespace Itau.UrlShortener.UnitTests.Application.UseCases;
 
 [Collection(nameof(DatabaseFixture))]
 public class ShortenUrlUseCaseTests
@@ -27,10 +27,11 @@ public class ShortenUrlUseCaseTests
         int currentAmount = _fixture.Context.Set<UrlDatabaseEntity>()
             .Count();
 
-        await _useCase.ShortenUrlAsync(validUrl);
+        var result = await _useCase.ShortenUrlAsync(validUrl);
 
         _fixture.Context.Set<UrlDatabaseEntity>()
             .Count().Should().Be(currentAmount + 1);
+        result.OriginalUrl.Should().Be(validUrl);
     }
 
     [Fact]

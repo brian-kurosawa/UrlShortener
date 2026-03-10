@@ -1,8 +1,9 @@
 using Itau.UrlShortener.Application.UseCases;
+using Itau.UrlShortener.Domain.Exceptions;
 using Itau.UrlShortener.Infra.Entities;
 using Itau.UrlShortener.Infra.Repository;
 
-namespace Itau.UrlShortener.UnitTests.UseCases;
+namespace Itau.UrlShortener.UnitTests.Application.UseCases;
 
 [Collection(nameof(DatabaseFixture))]
 public class RedirectUrlUseCaseTests
@@ -37,14 +38,14 @@ public class RedirectUrlUseCaseTests
     public async Task RedirectAsync_WhenQueryingAnInvalidId_ShouldThrowAnException()
     {
         await _useCase.Invoking(u => u.RedirectAsync("abcdefg001"))
-            .Should().ThrowAsync<InvalidOperationException>();
+            .Should().ThrowAsync<UrlValidationException>();
     }
 
     [Fact]
     public async Task RedirectAsync_WhenQueryingExpiredUrl_ShouldThrowAnException()
     {
         await _useCase.Invoking(u => u.RedirectAsync("expired"))
-            .Should().ThrowAsync<InvalidOperationException>()
+            .Should().ThrowAsync<UrlValidationException>()
             .WithMessage("URL expirada");
     }
 }
