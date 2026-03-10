@@ -2,6 +2,8 @@ using Itau.UrlShortener.Application.UseCases;
 using Itau.UrlShortener.Domain.Exceptions;
 using Itau.UrlShortener.Infra.Entities;
 using Itau.UrlShortener.Infra.Repository;
+using Microsoft.Extensions.Logging;
+using Moq;
 
 namespace Itau.UrlShortener.UnitTests.Application.UseCases;
 
@@ -10,13 +12,14 @@ public class RedirectUrlUseCaseTests
 {
     private readonly UrlRepository _repository;
     private readonly RedirectUrlUseCase _useCase;
+    private readonly Mock<ILogger<UrlRepository>> _loggerMock = new();
 
     private DatabaseFixture _databaseFixture;
 
     public RedirectUrlUseCaseTests(DatabaseFixture databaseFixture)
     {
         _databaseFixture = databaseFixture;
-        _repository = new(_databaseFixture.Context!);
+        _repository = new(_databaseFixture.Context!, _loggerMock.Object);
         _useCase = new(_repository);
     }
 

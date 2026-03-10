@@ -110,4 +110,15 @@ public class UrlTests
 
         result.Should().BeFalse();
     }
+
+    [Fact]
+    public void Url_ShouldExpiresIn90Days()
+    {
+        var url = new Url(null, mainValidUrl);
+        var dateExpired = DateOnly.FromDateTime(url.ExpiresAt ?? DateTime.Today);
+        var dateToday = DateOnly.FromDateTime(DateTime.Today);
+
+        dateToday.Should().NotBe(dateExpired);
+        dateToday.AddDays(90).Should().Be(dateExpired);
+    }
 }
