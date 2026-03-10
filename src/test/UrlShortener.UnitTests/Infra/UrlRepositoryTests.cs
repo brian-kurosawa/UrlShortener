@@ -24,10 +24,10 @@ public class UrlRepositoryTests
     public async Task GetUrlByIdAsync_ShouldReturnCorrectly()
     {
         string id = "abcdefg";
-        var resultado = await _repository.GetUrlByIdAsync(id);
+        var result = await _repository.GetUrlByIdAsync(id);
 
-        resultado.Should().NotBeNull();
-        resultado.Id.Should().Be(id);
+        result.Should().NotBeNull();
+        result.Id.Should().Be(id);
     }
 
     [Fact]
