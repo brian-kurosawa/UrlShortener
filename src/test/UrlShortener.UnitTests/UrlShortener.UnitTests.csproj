@@ -24,6 +24,7 @@
     <ProjectReference Include="..\..\main\UrlShortener.Domain\UrlShortener.Domain.csproj" />
     <ProjectReference Include="..\..\main\UrlShortener.Infra\UrlShortener.Infra.csproj" />
     <ProjectReference Include="..\..\main\UrlShortener.Application\UrlShortener.Application.csproj" />
+    <ProjectReference Include="..\..\main\UrlShortener.Api\UrlShortener.Api.csproj" />
   </ItemGroup>
 
 </Project>

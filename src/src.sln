@@ -15,6 +15,8 @@ Project("{FAE04EC0-301F-11D3-BF4B-00C04F79EFBC}") = "UrlShortener.Infra", "main\
 EndProject
 Project("{FAE04EC0-301F-11D3-BF4B-00C04F79EFBC}") = "UrlShortener.Application", "main\UrlShortener.Application\UrlShortener.Application.csproj", "{1E45B232-EAB0-4FED-903D-8B2A6D5E7D5D}"
 EndProject
+Project("{FAE04EC0-301F-11D3-BF4B-00C04F79EFBC}") = "UrlShortener.Api", "main\UrlShortener.Api\UrlShortener.Api.csproj", "{9007C228-1246-4790-899F-9A277DD9382C}"
+EndProject
 Global
 	GlobalSection(SolutionConfigurationPlatforms) = preSolution
 		Debug|Any CPU = Debug|Any CPU
@@ -73,6 +75,18 @@ Global
 		{1E45B232-EAB0-4FED-903D-8B2A6D5E7D5D}.Release|x64.Build.0 = Release|Any CPU
 		{1E45B232-EAB0-4FED-903D-8B2A6D5E7D5D}.Release|x86.ActiveCfg = Release|Any CPU
 		{1E45B232-EAB0-4FED-903D-8B2A6D5E7D5D}.Release|x86.Build.0 = Release|Any CPU
+		{9007C228-1246-4790-899F-9A277DD9382C}.Debug|Any CPU.ActiveCfg = Debug|Any CPU
+		{9007C228-1246-4790-899F-9A277DD9382C}.Debug|Any CPU.Build.0 = Debug|Any CPU
+		{9007C228-1246-4790-899F-9A277DD9382C}.Debug|x64.ActiveCfg = Debug|Any CPU
+		{9007C228-1246-4790-899F-9A277DD9382C}.Debug|x64.Build.0 = Debug|Any CPU
+		{9007C228-1246-4790-899F-9A277DD9382C}.Debug|x86.ActiveCfg = Debug|Any CPU
+		{9007C228-1246-4790-899F-9A277DD9382C}.Debug|x86.Build.0 = Debug|Any CPU
+		{9007C228-1246-4790-899F-9A277DD9382C}.Release|Any CPU.ActiveCfg = Release|Any CPU
+		{9007C228-1246-4790-899F-9A277DD9382C}.Release|Any CPU.Build.0 = Release|Any CPU
+		{9007C228-1246-4790-899F-9A277DD9382C}.Release|x64.ActiveCfg = Release|Any CPU
+		{9007C228-1246-4790-899F-9A277DD9382C}.Release|x64.Build.0 = Release|Any CPU
+		{9007C228-1246-4790-899F-9A277DD9382C}.Release|x86.ActiveCfg = Release|Any CPU
+		{9007C228-1246-4790-899F-9A277DD9382C}.Release|x86.Build.0 = Release|Any CPU
 	EndGlobalSection
 	GlobalSection(SolutionProperties) = preSolution
 		HideSolutionNode = FALSE
@@ -82,5 +96,6 @@ Global
 		{93F369F6-A698-44FE-A19E-0F601C65EB7B} = {0C88DD14-F956-CE84-757C-A364CCF449FC}
 		{0B43E837-FFD9-46FD-9526-DE50676BBAD7} = {89633D5A-4713-1FCD-A3A9-594FA7A6EA5D}
 		{1E45B232-EAB0-4FED-903D-8B2A6D5E7D5D} = {89633D5A-4713-1FCD-A3A9-594FA7A6EA5D}
+		{9007C228-1246-4790-899F-9A277DD9382C} = {89633D5A-4713-1FCD-A3A9-594FA7A6EA5D}
 	EndGlobalSection
 EndGlobal
