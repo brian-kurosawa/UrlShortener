@@ -7,12 +7,11 @@ using Microsoft.AspNetCore.Mvc;
 namespace Itau.UrlShortener.Api.Controllers;
 
 [ApiController]
-[Route("/v1/urls")]
 public class UrlController(
     IShortenUrlUseCase shortenUrl
 ) : ControllerBase
 {
-    [HttpPost]
+    [HttpPost("/v1/urls")]
     public async Task<IActionResult> ShortenUrl(UrlRequest request)
     {
         try

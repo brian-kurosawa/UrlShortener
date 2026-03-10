@@ -1,4 +1,4 @@
-create database url_db;
+use url_db;
 
 create table Url (
     Id VARCHAR(7) primary key
