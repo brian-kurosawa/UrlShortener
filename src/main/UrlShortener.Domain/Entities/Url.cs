@@ -20,11 +20,12 @@ public class Url
     private static readonly Regex _urlPatternRegex = new(validUrlPattern);
     private static readonly Regex _idPatternRegex = new(validIdPattern);
 
-    public Url(string id, string originalUrl, DateTime? createdAt)
+    public Url(string id, string originalUrl, DateTime? createdAt = null)
     {
         SetId(id);
         SetOriginalUrl(originalUrl);
         CreatedAt = createdAt ?? DateTime.Now;
+        ExpiresAt = DateTime.Now.AddDays(90);
     }
 
     public bool Expired()
