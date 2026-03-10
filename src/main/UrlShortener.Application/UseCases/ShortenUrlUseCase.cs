@@ -1,6 +1,3 @@
-using Itau.UrlShortener.Domain.Entities;
-using Itau.UrlShortener.Domain.Interfaces;
-
 namespace Itau.UrlShortener.Application.UseCases;
 
 public class ShortenUrlUseCase(

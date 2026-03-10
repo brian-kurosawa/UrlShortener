@@ -1,4 +1,5 @@
 using Itau.UrlShortener.Application.UseCases;
+using Itau.UrlShortener.Domain.Exceptions;
 using Itau.UrlShortener.Infra.Entities;
 using Itau.UrlShortener.Infra.Repository;
 
@@ -36,6 +37,6 @@ public class ShortenUrlUseCaseTests
     public async Task ShortenUrlAsync_WithInvalidUrl_ShouldThrowException()
     {
         await _useCase.Invoking(u => u.ShortenUrlAsync("abc"))
-            .Should().ThrowAsync<InvalidOperationException>();
+            .Should().ThrowAsync<DomainValidationException>();
     }
 }

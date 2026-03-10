@@ -1,8 +1,3 @@
-using Itau.UrlShortener.Application.Dtos;
-using Itau.UrlShortener.Application.Interfaces;
-using Itau.UrlShortener.Domain.Entities;
-using Itau.UrlShortener.Domain.Interfaces;
-
 namespace Itau.UrlShortener.Application.UseCases;
 
 public class RedirectUrlUseCase(

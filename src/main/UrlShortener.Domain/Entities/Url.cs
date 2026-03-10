@@ -1,4 +1,5 @@
 using System.Text.RegularExpressions;
+using Itau.UrlShortener.Domain.Exceptions;
 
 namespace Itau.UrlShortener.Domain.Entities;
 
@@ -34,7 +35,7 @@ public class Url
         if (string.IsNullOrEmpty(id))
             Id = GenerateId();
         else if (!IsValidId(id))
-            throw new InvalidOperationException("Formato de ID inválido.");
+            throw new DomainValidationException("Formato de ID inválido.");
         else
             Id = id;
     }
@@ -56,7 +57,7 @@ public class Url
     private void SetOriginalUrl(string originalUrl)
     {
         if (!IsValidUrl(originalUrl))
-            throw new InvalidOperationException("Formato de URL inválido");
+            throw new DomainValidationException("Formato de URL inválido");
         OriginalUrl = originalUrl;
     }
 
