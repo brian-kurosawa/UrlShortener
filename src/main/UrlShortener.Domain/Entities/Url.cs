@@ -29,7 +29,7 @@ public class Url
     }
 
     public bool Expired()
-        => ExpiresAt > DateTime.Now;
+        => (ExpiresAt is not null) ? ExpiresAt > DateTime.Now : true;
 
     private void SetId(string id)
     {
