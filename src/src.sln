@@ -5,7 +5,7 @@ VisualStudioVersion = 17.0.31903.59
 MinimumVisualStudioVersion = 10.0.40219.1
 Project("{2150E333-8FDC-42A3-9474-1A3956D46DE8}") = "main", "main", "{89633D5A-4713-1FCD-A3A9-594FA7A6EA5D}"
 EndProject
-Project("{FAE04EC0-301F-11D3-BF4B-00C04F79EFBC}") = "UrlShortener.Domain", "main\UrlShortener.Domain\UrlShortener.Domain.Csproj", "{C720CA60-538D-4EFD-9D92-4FFB2E980BD4}"
+Project("{FAE04EC0-301F-11D3-BF4B-00C04F79EFBC}") = "UrlShortener.Domain", "main\UrlShortener.Domain\UrlShortener.Domain.csproj", "{C720CA60-538D-4EFD-9D92-4FFB2E980BD4}"
 EndProject
 Project("{2150E333-8FDC-42A3-9474-1A3956D46DE8}") = "test", "test", "{0C88DD14-F956-CE84-757C-A364CCF449FC}"
 EndProject

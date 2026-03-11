@@ -8,9 +8,10 @@ builder.Services.AddControllers();
 builder.Services.AddServices();
 builder.Services.AddEndpointsApiExplorer();
 builder.Services.AddSwaggerGen();
-string connectionString = "Server=localhost;Database=url_db;Uid=root;Pwd=password123;";
+string connectionString = "Server=db;Database=url_db;Uid=root;Pwd=password123;";
+var mysqlVersion = new MySqlServerVersion(new Version(8, 4, 8));
 builder.Services.AddDbContext<UrlShortenerDbContext>(options =>
-    options.UseMySql(connectionString, ServerVersion.AutoDetect(connectionString)));
+    options.UseMySql(connectionString, mysqlVersion));
 
 var app = builder.Build();
 

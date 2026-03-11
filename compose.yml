@@ -1,5 +1,6 @@
 services:
   db:
+    container_name: db
     image: mysql:8.4.8
     environment:
       MYSQL_DATABASE: url_db
@@ -11,6 +12,22 @@ services:
       - ./script.sql:/docker-entrypoint-initdb.d/script.sql
     networks:
       - db_network
+    restart: always
+  backend:
+    build:
+      context: .
+      dockerfile: Dockerfile
+    container_name: api
+    ports:
+      - "8080:8080"
+    environment:
+      - ASPNETCORE_ENVIRONMENT=Development
+      - ASPNETCORE_URLS=http://+:8080
+    restart: always
+    networks:
+      - db_network
+    depends_on:
+      - db
 
 volumes:
   db_data:

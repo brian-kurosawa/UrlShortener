@@ -13,7 +13,7 @@
   <ItemGroup>
     <ProjectReference Include="..\UrlShortener.Domain\UrlShortener.Domain.csproj" />
     <ProjectReference Include="..\UrlShortener.Application\UrlShortener.Application.csproj" />
-    <ProjectReference Include="..\UrlShortener.Infra\UrlShortener.Infra.Csproj" />
+    <ProjectReference Include="..\UrlShortener.Infra\UrlShortener.Infra.csproj" />
   </ItemGroup>
 
 </Project>
