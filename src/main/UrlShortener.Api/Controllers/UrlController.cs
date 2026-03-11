@@ -10,7 +10,8 @@ namespace Itau.UrlShortener.Api.Controllers;
 [ApiController]
 public class UrlController(
     IShortenUrlUseCase shortenUrl,
-    IRedirectUrlUseCase redirectUrl
+    IRedirectUrlUseCase redirectUrl,
+    IViewUrlUseCase viewUrl
 ) : ControllerBase
 {
     [HttpPost("/v1/urls")]
@@ -42,13 +43,32 @@ public class UrlController(
 
             return Redirect(url);
         }
-        catch(UrlValidationException ex)
+        catch (UrlValidationException ex)
+        {
+            return BadRequest(ex.Message);
+        }
+        catch (Exception ex)
+        {
+            return StatusCode(500, $"Ocorreu um erro ao comunicar-se com o servidor: {ex.Message}");
+        }
+    }
+
+    [HttpGet("/v1/urls/{id}")]
+    public async Task<IActionResult> ViewUrlAsync(string id)
+    {
+        try
+        {
+            var url = await viewUrl.ViewUrlAsync(id);
+
+            return Ok(url);
+        }
+        catch (UrlValidationException ex)
         {
             return BadRequest(ex.Message);
         }
         catch(Exception ex)
         {
-            return StatusCode(500, $"Ocorreu um erro ao comunicar-se com o servidor: {ex.Message}");
+            return StatusCode(500, $"Ocorreu um erro ineesperado: {ex.Message}");
         }
     }
 }

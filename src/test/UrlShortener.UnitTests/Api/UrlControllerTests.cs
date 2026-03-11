@@ -14,13 +14,14 @@ public class UrlControllerTests
 {
     private readonly Mock<IShortenUrlUseCase> _shortenUrlMock = new();
     private readonly Mock<IRedirectUrlUseCase> _redirectMock = new();
+    private readonly Mock<IViewUrlUseCase> _viewMock = new();
     private readonly UrlController _controller;
 
     private const string validUrl = "https://www.itau.com.br";
 
     public UrlControllerTests()
     {
-        _controller = new(_shortenUrlMock.Object, _redirectMock.Object);
+        _controller = new(_shortenUrlMock.Object, _redirectMock.Object, _viewMock.Object);
     }
 
     [Fact]
@@ -49,7 +50,7 @@ public class UrlControllerTests
         _shortenUrlMock.Setup(s => s.ShortenUrlAsync(It.IsAny<string>()))
             .ThrowsAsync(new UrlValidationException());
 
-        var result = (ObjectResult) await _controller.ShortenUrlAsync(CreateUrlRequest());
+        var result = (ObjectResult)await _controller.ShortenUrlAsync(CreateUrlRequest());
 
         result.Should().NotBeNull();
         result.StatusCode.Should().Be((int)HttpStatusCode.BadRequest);
@@ -61,7 +62,7 @@ public class UrlControllerTests
         _shortenUrlMock.Setup(s => s.ShortenUrlAsync(It.IsAny<string>()))
             .ThrowsAsync(new InvalidOperationException("error"));
 
-        var result = (ObjectResult) await _controller.ShortenUrlAsync(CreateUrlRequest());
+        var result = (ObjectResult)await _controller.ShortenUrlAsync(CreateUrlRequest());
 
         result.Should().NotBeNull();
         result.StatusCode.Should().Be((int)HttpStatusCode.InternalServerError);
@@ -74,7 +75,7 @@ public class UrlControllerTests
         _redirectMock.Setup(r => r.RedirectAsync(id))
             .ReturnsAsync(validUrl);
 
-        var result = (RedirectResult) await _controller.RedirectUrlAsync(id);
+        var result = (RedirectResult)await _controller.RedirectUrlAsync(id);
 
         result.Should().NotBeNull();
     }
@@ -86,7 +87,7 @@ public class UrlControllerTests
         _redirectMock.Setup(r => r.RedirectAsync(id))
             .ThrowsAsync(new UrlValidationException());
 
-        var result = (ObjectResult) await _controller.RedirectUrlAsync(id);
+        var result = (ObjectResult)await _controller.RedirectUrlAsync(id);
 
         result.Should().NotBeNull();
         result.StatusCode.Should().Be((int)HttpStatusCode.BadRequest);
@@ -99,7 +100,56 @@ public class UrlControllerTests
         _redirectMock.Setup(r => r.RedirectAsync(id))
             .ThrowsAsync(new InvalidOperationException("Error"));
 
-        var result = (ObjectResult) await _controller.RedirectUrlAsync(id);
+        var result = (ObjectResult)await _controller.RedirectUrlAsync(id);
+
+        result.Should().NotBeNull();
+        result.StatusCode.Should().Be((int)HttpStatusCode.InternalServerError);
+    }
+
+    [Fact]
+    public async Task ViewUrlAsync_ShouldReturnCorrectly()
+    {
+        string id = "abcdefg";
+        var response = new ViewUrlResponse(
+            id,
+            "http://localhost/abcdefg",
+            validUrl,
+            DateTime.Now.AddDays(-30),
+            DateTime.Now.AddDays(30),
+            1
+        );
+
+        _viewMock.Setup(v => v.ViewUrlAsync(id))
+            .ReturnsAsync(response);
+
+        var result = (ObjectResult)await _controller.ViewUrlAsync(id);
+
+        result.Should().NotBeNull();
+        result.StatusCode.Should().Be((int)HttpStatusCode.OK);
+    }
+
+    [Fact]
+    public async Task ViewUrlAsync_WhenThrownDomainException_ShouldReturnBadRequest()
+    {
+        string id = "abcdefg";
+        _viewMock.Setup(v => v.ViewUrlAsync(id))
+            .ThrowsAsync(new UrlValidationException());
+
+        var result = (ObjectResult) await _controller.ViewUrlAsync(id);
+
+        result.Should().NotBeNull();
+        result.StatusCode.Should().Be((int)HttpStatusCode.BadRequest);
+    }
+
+
+    [Fact]
+    public async Task ViewUrlAsync_WhenThrownGenericException_ShouldReturnInternalServerError()
+    {
+        string id = "abcdefg";
+        _viewMock.Setup(v => v.ViewUrlAsync(id))
+            .ThrowsAsync(new Exception("Erro"));
+
+        var result = (ObjectResult) await _controller.ViewUrlAsync(id);
 
         result.Should().NotBeNull();
         result.StatusCode.Should().Be((int)HttpStatusCode.InternalServerError);
