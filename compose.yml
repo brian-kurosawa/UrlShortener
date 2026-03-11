@@ -17,6 +17,7 @@ services:
     build:
       context: .
       dockerfile: Dockerfile
+      target: run
     container_name: api
     ports:
       - "8080:8080"
