@@ -14,7 +14,7 @@ public class UrlController(
 ) : ControllerBase
 {
     [HttpPost("/v1/urls")]
-    public async Task<IActionResult> ShortenUrl(UrlRequest request)
+    public async Task<IActionResult> ShortenUrlAsync(UrlRequest request)
     {
         try
         {
