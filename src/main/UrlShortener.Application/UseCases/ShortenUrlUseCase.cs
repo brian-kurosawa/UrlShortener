@@ -23,6 +23,6 @@ public class ShortenUrlUseCase(
         } while (result is not null);
         await repository.SaveUrlAsync(shortenedUrl);
 
-        return UrlResponseFactory.CreateResponse(shortenedUrl);
+        return ShortenUrlResponseFactory.CreateResponse(shortenedUrl);
     }
 }

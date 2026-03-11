@@ -1,6 +1,6 @@
 namespace Itau.UrlShortener.Application.Factories;
 
-public class UrlResponseFactory
+public class ShortenUrlResponseFactory
 {
     private const string basePath = "http://localhost";
 
