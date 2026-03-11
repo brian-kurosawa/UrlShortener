@@ -11,6 +11,7 @@ public static class ServicesExtensions
     {
         services.AddScoped<IShortenUrlUseCase, ShortenUrlUseCase>();
         services.AddScoped<IRedirectUrlUseCase, RedirectUrlUseCase>();
+        services.AddScoped<IViewUrlUseCase, ViewUrlUseCase>();
         services.AddScoped<IUrlRepository, UrlRepository>();
         return services;
     }
