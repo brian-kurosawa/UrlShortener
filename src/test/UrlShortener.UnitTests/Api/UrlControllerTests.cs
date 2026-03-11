@@ -26,7 +26,7 @@ public class UrlControllerTests
     [Fact]
     public async Task ShortenUrlAsync_WhenReturningCorrectly_shouldReturn200()
     {
-        var response = new UrlResponse(
+        var response = new ShortenUrlResponse(
             "abcdefg",
             "http://localhost/abcdefg",
             validUrl,

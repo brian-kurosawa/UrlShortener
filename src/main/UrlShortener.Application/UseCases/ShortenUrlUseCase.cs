@@ -9,7 +9,7 @@ public class ShortenUrlUseCase(
 ) : IShortenUrlUseCase
 {
     private const string basePath = "http://localhost";
-    public async Task<UrlResponse> ShortenUrlAsync(string url)
+    public async Task<ShortenUrlResponse> ShortenUrlAsync(string url)
     {
         Url? result;
         Url shortenedUrl;

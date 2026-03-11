@@ -4,8 +4,8 @@ public class UrlResponseFactory
 {
     private const string basePath = "http://localhost";
 
-    public static UrlResponse CreateResponse(Url url)
-    => new UrlResponse(
+    public static ShortenUrlResponse CreateResponse(Url url)
+    => new ShortenUrlResponse(
         url.Id,
         CreateShortUrl(url),
         url.OriginalUrl,
