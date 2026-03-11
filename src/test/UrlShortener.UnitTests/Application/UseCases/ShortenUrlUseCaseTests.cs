@@ -12,6 +12,7 @@ public class ShortenUrlUseCaseTests
 {
     private readonly UrlRepository _repository;
     private readonly ShortenUrlUseCase _useCase;
+    private readonly Mock<ILogger<ShortenUrlUseCase>> _shortenUrlLoggerMock = new();
     private readonly Mock<ILogger<UrlRepository>> _loggerMock = new();
     private DatabaseFixture _fixture;
 
@@ -21,7 +22,7 @@ public class ShortenUrlUseCaseTests
     {
         _fixture = fixture;
         _repository = new(_fixture.Context!, _loggerMock.Object);
-        _useCase = new(_repository);
+        _useCase = new(_repository, _shortenUrlLoggerMock.Object);
     }
 
     [Fact]
