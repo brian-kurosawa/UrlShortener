@@ -35,7 +35,7 @@ public class ShortenUrlUseCaseTests
 
         _fixture.Context.Set<UrlDatabaseEntity>()
             .Count().Should().Be(currentAmount + 1);
-        result.OriginalUrl.Should().Be(validUrl);
+        result.Data.OriginalUrl.Should().Be(validUrl);
     }
 
     [Fact]

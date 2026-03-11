@@ -11,8 +11,8 @@ public class ShortenUrlResponseFactoryTests
 
         var response = ShortenUrlResponseFactory.CreateResponse(url);
 
-        response.Id.Should().Be(url.Id);
-        response.OriginalUrl.Should().Be(url.OriginalUrl);
-        response.CreatedAt.Should().Be(url.CreatedAt);
+        response.Data.Id.Should().Be(url.Id);
+        response.Data.OriginalUrl.Should().Be(url.OriginalUrl);
+        response.Data.CreatedAt.Should().Be(url.CreatedAt);
     }
 }

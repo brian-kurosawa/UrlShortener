@@ -3,6 +3,11 @@ using System.Text.Json.Serialization;
 namespace Itau.UrlShortener.Application.Dtos;
 
 public record ShortenUrlResponse(
+    [property: JsonPropertyName("data")]
+    ShortenUrlResponseData Data
+);
+
+public record ShortenUrlResponseData(
     [property: JsonPropertyName("id")]
     string Id,
 

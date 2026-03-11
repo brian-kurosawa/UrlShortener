@@ -27,6 +27,6 @@ public class IntegrationTests
 
         Assert.Equal(HttpStatusCode.OK, response.StatusCode);
         var responseContent = await response.Content.ReadFromJsonAsync<ShortenUrlResponse>();
-        Assert.Equal(validUrl, responseContent?.originalUrl);
+        Assert.Equal(validUrl, responseContent?.Data?.originalUrl);
     }
 }

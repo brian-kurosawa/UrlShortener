@@ -27,7 +27,7 @@ public class UrlControllerTests
     [Fact]
     public async Task ShortenUrlAsync_WhenReturningCorrectly_shouldReturn200()
     {
-        var response = new ShortenUrlResponse(
+        var response = new ShortenUrlResponseData(
             "abcdefg",
             "http://localhost/abcdefg",
             validUrl,
@@ -36,7 +36,7 @@ public class UrlControllerTests
         );
         UrlRequest request = CreateUrlRequest();
         _shortenUrlMock.Setup(s => s.ShortenUrlAsync(It.IsAny<string>()))
-            .ReturnsAsync(response);
+            .ReturnsAsync(new ShortenUrlResponse(response));
 
         var result = (ObjectResult)await _controller.ShortenUrlAsync(request);
 
@@ -110,7 +110,7 @@ public class UrlControllerTests
     public async Task ViewUrlAsync_ShouldReturnCorrectly()
     {
         string id = "abcdefg";
-        var response = new ViewUrlResponse(
+        var response = new ViewUrlResponseData(
             id,
             "http://localhost/abcdefg",
             validUrl,
@@ -120,7 +120,7 @@ public class UrlControllerTests
         );
 
         _viewMock.Setup(v => v.ViewUrlAsync(id))
-            .ReturnsAsync(response);
+            .ReturnsAsync(new ViewUrlResponse(response));
 
         var result = (ObjectResult)await _controller.ViewUrlAsync(id);
 

@@ -5,7 +5,10 @@ public class ShortenUrlResponseFactory
     private const string basePath = "http://localhost";
 
     public static ShortenUrlResponse CreateResponse(Url url)
-    => new ShortenUrlResponse(
+        => new (CreateResponseData(url));
+
+    private static ShortenUrlResponseData CreateResponseData(Url url)
+    => new ShortenUrlResponseData(
         url.Id,
         CreateShortUrl(url),
         url.OriginalUrl,
