@@ -21,6 +21,12 @@ services:
     container_name: api
     ports:
       - "8080:8080"
+    healthcheck:
+      test: ["CMD", "curl", "-f", "http://localhost:8080/health"]
+      interval: 5s
+      timeout: 1m30s
+      retries: 10
+      start_period: 5s
     environment:
       - ASPNETCORE_ENVIRONMENT=Development
       - ASPNETCORE_URLS=http://+:8080
@@ -29,7 +35,16 @@ services:
       - db_network
     depends_on:
       - db
-
+  integration-tests:
+    build:
+      context: ./Tests
+      dockerfile: dockerfile
+    container_name: integration-tests
+    command: dotnet test
+    networks:
+      - db_network
+    depends_on:
+      - backend
 volumes:
   db_data:
 networks:
