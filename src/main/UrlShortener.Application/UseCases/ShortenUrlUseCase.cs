@@ -13,7 +13,7 @@ public class ShortenUrlUseCase(
         Url shortenedUrl;
         do
         {
-            shortenedUrl = new Url("", url, null);
+            shortenedUrl = new Url("", url);
             result = await repository.GetUrlByIdAsync(shortenedUrl.Id);
         } while (result is not null);
         await repository.SaveUrlAsync(shortenedUrl);
